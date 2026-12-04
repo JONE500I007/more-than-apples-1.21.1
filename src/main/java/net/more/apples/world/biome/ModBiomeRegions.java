@@ -92,18 +92,6 @@ public final class ModBiomeRegions {
 						.weirdness(Weirdness.PEAK_VARIANT, Weirdness.HIGH_SLICE_VARIANT_DESCENDING)
 						.overlay(), ANCIENT_APPLE_WILDS)
 				.register();
-
-		// Scorched apple badlands: not finished yet (was also commented out with TerraBlender).
-		// BiomeRegion.builder(id("scorched_apple_badlands"))
-		//		.weight(5)
-		//		.addBiome(ClimatePoints.builder()
-		//				.temperature(Temperature.between(Temperature.WARM, Temperature.HOT))
-		//				.humidity(Humidity.between(Humidity.ARID, Humidity.DRY))
-		//				.continentalness(Continentalness.MID_INLAND, Continentalness.INLAND)
-		//				.erosion(Erosion.EROSION_0, Erosion.EROSION_6)
-		//				.depth(-1.0F, 1.0F)
-		//				.weirdness(Weirdness.VALLEY, Weirdness.HIGH_SLICE_VARIANT_DESCENDING), SCORCHED_APPLE_BADLANDS)
-		//		.register();
 	}
 
 	private static Identifier id(String path) {

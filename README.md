@@ -1,6 +1,6 @@
 ## Credits and Licenses
 
-This mod uses two libraries, both made by **JONE500** (the author of this mod):
+This mod uses two libraries that I made for it:
 
 ### JONE500 Biome API
 Places the More Than Apples biomes (Apple Grove, Golden Apple Orchard, Frosty Apple, Ancient Apple Wilds) in

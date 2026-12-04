@@ -35,7 +35,6 @@ f3688e9c0282a8c0d55a74759502f9fa5fd150ea data/more-than-apples/villager_trade/wa
 45629c02a756d977879bcce354914ce46d171fd9 data/more-than-apples/worldgen/biome/apple_grove.json
 530089dc1d690d5a3501c763e7366fab453abbf7 data/more-than-apples/worldgen/biome/frosty_apple.json
 4198c048126e66cfafe6c8a4fe8850f1733aa58e data/more-than-apples/worldgen/biome/golden_apple_orchard.json
-69ac1e071260b924716700a9bc8a45089f75230f data/more-than-apples/worldgen/biome/scorched_apple_badlands.json
 91947aeabca0eee58656b782489b9e9fe72ad1bc data/more-than-apples/worldgen/feature/ancient_apple_key.json
 2f4ad27cf6c90e83ff929981350f1ccac8687cce data/more-than-apples/worldgen/feature/ancient_apple_key2.json
 f74b9aa4455add806db1fb07f9f8950d752944f0 data/more-than-apples/worldgen/feature/apple_ore.json
@@ -56,7 +55,9 @@ c950c38eb2beb021b88890f5de8ebcd28f0d37df data/more-than-apples/worldgen/placed_f
 5df8e8f29aad0d25a34ab51ab6561ba715f7f0e9 data/more-than-apples/worldgen/placed_feature/large_apple_tree_placed.json
 f9f6b00a339776bcbdbbcb26882b746c45848991 data/more-than-apples/worldgen/placed_feature/large_golden_apple_tree_placed.json
 2ecc5657bd44c0249dfb5b6203c88b35294d996d data/more-than-apples/worldgen/structure/badlands_hideout.json
+012de5d0563459ca43e901fc4113f072f26c1bb6 data/more-than-apples/worldgen/structure/mother_of_apple_trees.json
 88a598cafcc59786ebc8e1a1c2c14f35197580db data/more-than-apples/worldgen/structure_set/badlands_hideout.json
+e01f95ada4376186787458fc5a421ddc2509479a data/more-than-apples/worldgen/structure_set/mother_of_apple_trees.json
 3e09923743ffee232aed4f6a5459bf6d69d27b86 data/more-than-apples/worldgen/template_pool/badlands_hideout.json
 2f80295437ebdcd90acb3a7a07d6f0600fc54e31 data/more-than-apples/worldgen/template_pool/dng_room/rooms.json
 dcb9cadbdee00e2834812d1483597688ea4e118b data/more-than-apples/worldgen/template_pool/dng_room/start_pool.json

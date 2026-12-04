@@ -38,9 +38,25 @@ public class ModStructures {
             Registries.STRUCTURE,
             Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "badlands_hideout"));
 
+    public static final ResourceKey<Structure> MOTHER_OF_APPLE_TREES = ResourceKey.create(
+            Registries.STRUCTURE,
+            Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "mother_of_apple_trees"));
+
     public static void bootstrap(BootstrapContext<Structure> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<StructureTemplatePool> pools = context.lookup(Registries.TEMPLATE_POOL);
+
+        // The Mother of Apple Trees: a giant tree. Placed after the normal trees and plants
+        // (TOP_LAYER_MODIFICATION), so its leaves are not overwritten by them.
+        context.register(MOTHER_OF_APPLE_TREES, new net.more.apples.world.mother_tree.MotherTreeStructure(
+                new Structure.StructureSettings.Builder(
+                        biomes.getOrThrow(TagKey.create(Registries.BIOME,
+                                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID,
+                                        "has_structure/mother_of_apple_trees")))
+                )
+                        .generationStep(GenerationStep.Decoration.TOP_LAYER_MODIFICATION)
+                        .terrainAdapation(TerrainAdjustment.NONE)
+                        .build()));
 
         /*
         context.register(JUST_TEST, new JigsawStructure(

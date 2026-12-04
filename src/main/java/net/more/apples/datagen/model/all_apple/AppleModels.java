@@ -2,7 +2,12 @@ package net.more.apples.datagen.model.all_apple;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
@@ -15,6 +20,9 @@ import net.more.apples.datagen.recipe.AppleRecipes;
 import net.more.apples.item.apple_wood_item.AppleWoodItem;
 
 public final class AppleModels {
+    /** Placeholder texture for the Mother of Apple Trees sapling until it has its own. */
+    private static final Material OAK_SAPLING_TEXTURE = new Material(Identifier.withDefaultNamespace("block/oak_sapling"));
+
     private AppleModels() {
     }
 
@@ -85,6 +93,12 @@ public final class AppleModels {
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING,
                 BlockModelGenerators.PlantType.NOT_TINTED
         );
+        // Mother of Apple Trees sapling: uses vanilla's oak sapling texture for now
+        generators.createCrossBlock(
+                AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING,
+                BlockModelGenerators.PlantType.NOT_TINTED,
+                TextureMapping.cross(OAK_SAPLING_TEXTURE)
+        );
 
         generators.createTrivialBlock(ModGeneralBlock.APPLE_BARREL,
                 TexturedModel.CUBE_BOTTOM_TOP.updateTexture((map) -> {
@@ -107,6 +121,10 @@ public final class AppleModels {
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING.asItem(),
                 ModelTemplates.FLAT_ITEM
         );
+        // Mother of Apple Trees sapling: flat item with vanilla's oak sapling texture for now
+        Item motherSapling = AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING.asItem();
+        generators.itemModelOutput.accept(motherSapling, ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(
+                ModelLocationUtils.getModelLocation(motherSapling), TextureMapping.layer0(OAK_SAPLING_TEXTURE), generators.modelOutput)));
 
         // --- Apple Sign ---
 //        ModModelProvider.flatItem(

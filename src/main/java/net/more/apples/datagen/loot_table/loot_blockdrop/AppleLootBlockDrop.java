@@ -18,6 +18,7 @@ public final class AppleLootBlockDrop {
         provider.drop(AppleWoodBlocks.STRIPPED_APPLE_WOOD);
         provider.drop(AppleWoodBlocks.APPLE_PLANKS);
         provider.drop(AppleWoodBlocks.APPLE_SAPLING);
+        provider.drop(AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING);
 
         // --- Apple Wood Variants ---
         provider.drop(AppleWoodVariants.APPLE_STAIRS);

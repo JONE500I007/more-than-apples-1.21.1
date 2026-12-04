@@ -14,7 +14,6 @@ import net.more.apples.world.biome.biomes_regions.ancient_apple.AncientAppleBiom
 import net.more.apples.world.biome.biomes_regions.apple_biome.AppleGroveBiome;
 import net.more.apples.world.biome.biomes_regions.frosty_apple_biome.FrostyAppleBiome;
 import net.more.apples.world.biome.biomes_regions.golden_apple_orchard_biome.GoldenAppleOrchardBiome;
-import net.more.apples.world.biome.biomes_regions.scorched_apple.ScorchedAppleBiome;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -33,9 +32,6 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 
         builder(BiomeTags.IS_OVERWORLD)
                 .add(AncientAppleBiome.ANCIENT_APPLE_WILDS);
-
-        builder(BiomeTags.IS_OVERWORLD)
-                .add(ScorchedAppleBiome.SCORCHED_APPLE_BADLANDS);
 
         builder(BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS)
                 .add(FrostyAppleBiome.FROSTY_APPLE);
@@ -91,5 +87,11 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
                 .add(Biomes.BADLANDS)
                 .add(Biomes.ERODED_BADLANDS)
                 .add(Biomes.WOODED_BADLANDS);
+
+        // Mother of Apple Trees: in the apple biomes
+        builder(TagKey.create(Registries.BIOME,
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/mother_of_apple_trees")))
+                .add(AppleGroveBiome.APPLE_GROVE)
+                .add(GoldenAppleOrchardBiome.GOLDEN_APPLE_ORCHARD);
     }
 }

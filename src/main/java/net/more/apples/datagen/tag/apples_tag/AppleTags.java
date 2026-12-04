@@ -92,7 +92,8 @@ public final class AppleTags {
         // --- Saplings ---
         provider.addToTag(BlockTags.SAPLINGS,
                 AppleWoodBlocks.APPLE_SAPLING,
-                AppleWoodBlocks.GOLDEN_APPLE_SAPLING);
+                AppleWoodBlocks.GOLDEN_APPLE_SAPLING,
+                AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING);
 
         // --- Signs ---
         provider.addToTag(BlockTags.STANDING_SIGNS,
@@ -183,7 +184,8 @@ public final class AppleTags {
         // --- Saplings ---
         provider.addToTag(ItemTags.SAPLINGS,
                 AppleWoodBlocks.APPLE_SAPLING.asItem(),
-                AppleWoodBlocks.GOLDEN_APPLE_SAPLING.asItem());
+                AppleWoodBlocks.GOLDEN_APPLE_SAPLING.asItem(),
+                AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING.asItem());
 
         // --- Signs ---
         provider.addToTag(ItemTags.SIGNS,

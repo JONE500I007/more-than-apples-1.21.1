@@ -57,6 +57,7 @@ d01a6accf271ce75da5ccad049e3f97e0488e022 assets/more-than-apples/blockstates/fro
 3ed798f981d315f9fbe36a9eb434a1b71d24f0d9 assets/more-than-apples/blockstates/frosty_apple_wall_sign.json
 b5329e408267de4d29d5344d966aa0f9e19346f6 assets/more-than-apples/blockstates/frosty_apple_wood.json
 c1e493a0c3b71c53c07fb2680a3057bc4ac592ef assets/more-than-apples/blockstates/golden_apple_sapling.json
+86708bf9ca50eb130dba68a2cc3b8d2197b38b01 assets/more-than-apples/blockstates/mother_of_apple_trees_sapling.json
 2f0ac5ee501247f56461933d36a5cea9c92c636d assets/more-than-apples/blockstates/potted_apple_blossom.json
 84acbae6a465b07522b0b7e7af05a61a8a8cd450 assets/more-than-apples/blockstates/stripped_ancient_apple_log.json
 20e38c59493dbdb1b9193f214154e5686e94312a assets/more-than-apples/blockstates/stripped_ancient_apple_wood.json
@@ -143,6 +144,7 @@ d8a71ba5c9e769a55cf676fd190aa6a262afcdd1 assets/more-than-apples/items/frosty_ap
 b66f12656dc6c334eff35d95ee72f0e8708b39f1 assets/more-than-apples/items/frosty_apple_wood.json
 61c520509cb208db28cec6e241049f677b14233d assets/more-than-apples/items/golden_apple_sapling.json
 f1b00b5ae4694bfca6214a1a35e592bc64c69408 assets/more-than-apples/items/green_apple.json
+c79d666fc00e060eaad44bea6c0904ec1d243b12 assets/more-than-apples/items/mother_of_apple_trees_sapling.json
 11fda74d3b28b229be1bab21560b35da021ae7d5 assets/more-than-apples/items/stripped_ancient_apple_log.json
 002087764aca4f4bb726bde9be28d9ad52ca42f2 assets/more-than-apples/items/stripped_ancient_apple_wood.json
 c89c87d2e956c7f9ac28e71bf7c827934faf5afc assets/more-than-apples/items/stripped_apple_log.json
@@ -338,6 +340,7 @@ c6a6aa98bed98175f40a9f0e39fb0edd82371084 assets/more-than-apples/models/block/fr
 7d40da1b4b8aae0ff6674b99a4abb600c4f19ef8 assets/more-than-apples/models/block/frosty_apple_wall_sign.json
 17e0cf320695419d270d39e65a3f050ed23f5bcc assets/more-than-apples/models/block/frosty_apple_wood.json
 baeda905d310b90f19116e929ffeea8d4479575f assets/more-than-apples/models/block/golden_apple_sapling.json
+9ab68e009c4978d7421cedd1faf17d682329e7b2 assets/more-than-apples/models/block/mother_of_apple_trees_sapling.json
 4a0e8d4fc88fb4531b96a2082c129f6f5d4405c3 assets/more-than-apples/models/block/potted_apple_blossom.json
 db84f74057374cd042eab44565665894f9e55463 assets/more-than-apples/models/block/stripped_ancient_apple_log.json
 a63bb52140de14c84e92d6ead962c0d3d6433b48 assets/more-than-apples/models/block/stripped_ancient_apple_wood.json
@@ -424,6 +427,7 @@ fdd32b367590ac75cd5525cb8bce1124ba8626a0 assets/more-than-apples/models/item/fro
 a6a33fcd20c6b3d88b9375f4c16ba43ce607b17d assets/more-than-apples/models/item/frosty_apple_sign.json
 3ef98640a4dfe2d91cb74e359f6c298f13bf38e2 assets/more-than-apples/models/item/golden_apple_sapling.json
 e2db7f3096cb775b7c05970502e80828d8e146a7 assets/more-than-apples/models/item/green_apple.json
+7185139cb783012b4e14ccb69dbc6c8f3ed87359 assets/more-than-apples/models/item/mother_of_apple_trees_sapling.json
 32b7bb0fb0e595139dc29afdf88c6da3fa3b83be assets/more-than-apples/models/item/test_apple.json
 8c08ef57312f69936fe1d2624b71b55b8f4fac00 assets/more-than-apples/models/item/test_apple_boat.json
 d8884a9a3a77893cf3064b27fcafd98eea5c2dce assets/more-than-apples/models/item/test_apple_chest_boat.json

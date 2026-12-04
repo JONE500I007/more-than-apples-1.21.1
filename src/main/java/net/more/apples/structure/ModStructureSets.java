@@ -29,8 +29,18 @@ public class ModStructureSets {
             Registries.STRUCTURE_SET,
             Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "badlands_hideout"));
 
+    public static ResourceKey<StructureSet> MOTHER_OF_APPLE_TREES = ResourceKey.create(
+            Registries.STRUCTURE_SET,
+            Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "mother_of_apple_trees"));
+
     public static void bootstrap(BootstrapContext<StructureSet> context) {
         HolderGetter<Structure> structures = context.lookup(Registries.STRUCTURE);
+
+        // at most one per 20x20 chunks, at least 8 chunks apart (and only where its biomes are)
+        context.register(MOTHER_OF_APPLE_TREES, new StructureSet(
+                structures.getOrThrow(ModStructures.MOTHER_OF_APPLE_TREES),
+                new RandomSpreadStructurePlacement(20, 8, RandomSpreadType.LINEAR, 20261204)
+        ));
 
         /*
         context.register(JUST_TEST, new StructureSet(

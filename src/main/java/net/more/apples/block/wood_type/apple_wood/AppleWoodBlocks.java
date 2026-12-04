@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.more.apples.MoreThanApples;
+import net.more.apples.world.mother_tree.MotherTreeSaplingBlock;
 import net.more.apples.world.tree.ModSaplingGenerators;
 
 import java.util.function.Function;
@@ -57,6 +58,11 @@ public class AppleWoodBlocks {
             properties -> new UntintedParticleLeavesBlock(
                     0.02f , ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xE6A96B), AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     registerIdBlock("fruit_golden_apple_leaves", Blocks.OAK_LEAVES)));
+    // Mother of Apple Trees: four of these in a 2x2 square grow the giant tree (oak sapling look for now)
+    public static final Block MOTHER_OF_APPLE_TREES_SAPLING = registerBlock("mother_of_apple_trees_sapling",
+            properties -> new MotherTreeSaplingBlock(
+                    registerIdBlock("mother_of_apple_trees_sapling", Blocks.OAK_SAPLING)));
+
     public static final Block GOLDEN_APPLE_SAPLING = registerBlock("golden_apple_sapling",
             properties -> new SaplingBlock(
                     ModSaplingGenerators.GOLDEN_APPLE,
