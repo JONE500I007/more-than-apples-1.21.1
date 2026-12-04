@@ -2,6 +2,7 @@ package net.more.apples.world.mother_tree;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
@@ -15,9 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Sapling of the Mother of Apple Trees.
  *
- * <p>Like the big vanilla trees (dark oak, giant jungle tree) it needs <b>four saplings in a 2x2 square</b>. When
- * one of them grows (by itself or with bone meal), the tree grows from the middle of the square. Bone meal can
- * always be used; a single sapling, or one with no room above, just doesn't grow.
+ * <p>One sapling is enough: it grows (by itself or with bone meal) into the giant tree around it. Bone meal can
+ * always be used; a sapling with no room above just doesn't grow.
  *
  * <p>A grown tree never breaks your builds: it only replaces air, plants (grass, flowers, vines, ...), snow
  * layers, leaves and dirt/grass blocks, and its wood also logs (see {@link MotherTreeReplace}). (Trees made by world
@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class MotherTreeSaplingBlock extends SaplingBlock {
 	/**
-	 * Free blocks needed straight above the 2x2 saplings (where the trunk starts). Only the square itself is checked:
+	 * Free blocks needed straight above the sapling (where the trunk starts). Only that column is checked:
 	 * a hill, a wall or another tree right next to it doesn't stop the tree (the tree just doesn't replace them).
 	 */
 	private static final int NEEDED_SPACE = 12;
@@ -43,15 +43,14 @@ public class MotherTreeSaplingBlock extends SaplingBlock {
 			level.setBlock(pos, state.cycle(STAGE), 4);   // first step, like vanilla
 			return;
 		}
-		BlockPos corner = findSquare(level, pos);
-		if (corner != null) {
-			grow(level, corner, random);
+		if (hasSpace(level, pos)) {
+			grow(level, pos, random);
 		}
 	}
 
 	/**
 	 * Bone meal can always be used, like on vanilla saplings: it is used up and shows its particles, and the tree
-	 * only grows when four saplings stand in a 2x2 square with room above (see {@link #advanceTree}).
+	 * only grows when there is room above (see {@link #advanceTree}).
 	 * (Vanilla's check would ask the oak tree, which we only pass to the constructor as a placeholder.)
 	 */
 	@Override
@@ -59,43 +58,17 @@ public class MotherTreeSaplingBlock extends SaplingBlock {
 		return true;
 	}
 
-	/** The north-west corner of a complete 2x2 square of these saplings around {@code pos} with room above, or null. */
-	private @Nullable BlockPos findSquare(ServerLevel level, BlockPos pos) {
-		for (int dx = 0; dx >= -1; dx--) {
-			for (int dz = 0; dz >= -1; dz--) {
-				BlockPos corner = pos.offset(dx, 0, dz);
-				if (isSquare(level, corner) && hasSpace(level, corner)) {
-					return corner;
-				}
-			}
-		}
-		return null;
-	}
-
-	private boolean isSquare(ServerLevel level, BlockPos corner) {
-		return level.getBlockState(corner).is(this) && level.getBlockState(corner.east()).is(this)
-				&& level.getBlockState(corner.south()).is(this) && level.getBlockState(corner.south().east()).is(this);
-	}
-
-	private static boolean hasSpace(ServerLevel level, BlockPos corner) {
+	private static boolean hasSpace(ServerLevel level, BlockPos pos) {
 		for (int y = 1; y <= NEEDED_SPACE; y++) {
-			for (int x = 0; x <= 1; x++) {
-				for (int z = 0; z <= 1; z++) {
-					BlockState state = level.getBlockState(corner.offset(x, y, z));
-					if (!MotherTreeReplace.isSoft(state)) {
-						return false;
-					}
-				}
+			if (!MotherTreeReplace.isSoft(level.getBlockState(pos.above(y)))) {
+				return false;
 			}
 		}
 		return true;
 	}
 
-	private void grow(ServerLevel level, BlockPos corner, RandomSource random) {
-		BlockPos base = corner.offset(1, 0, 1);              // the middle of the 2x2 square
-		for (BlockPos sapling : new BlockPos[] {corner, corner.east(), corner.south(), corner.south().east()}) {
-			level.setBlock(sapling, Blocks.AIR.defaultBlockState(), 2);
-		}
+	private void grow(ServerLevel level, BlockPos base, RandomSource random) {
+		level.setBlock(base, Blocks.AIR.defaultBlockState(), 2);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		MotherTreeShape.of(random.nextLong()).forEach((x, y, z, type) -> {
 			pos.set(base.getX() + x, base.getY() + y, base.getZ() + z);
@@ -104,7 +77,12 @@ public class MotherTreeSaplingBlock extends SaplingBlock {
 			}
 			BlockState current = level.getBlockState(pos);
 			boolean soft = MotherTreeReplace.isSoft(current);
-			if (type == MotherTreeShape.WOOD) {
+			if (MotherTreeShape.isVine(type)) {
+				BlockState vine = MotherTreeReplace.vine(type);
+				if (current.isAir() && vine.canSurvive(level, pos)) {
+					level.setBlock(pos, vine, 2);
+				}
+			} else if (type == MotherTreeShape.WOOD) {
 				if (soft || current.is(BlockTags.LOGS)) {          // soft includes dirt and grass blocks
 					MotherTreeReplace.set(level, pos, current, MotherTreePiece.WOOD);
 				}
@@ -112,5 +90,27 @@ public class MotherTreeSaplingBlock extends SaplingBlock {
 				MotherTreeReplace.set(level, pos, current, MotherTreePiece.LEAVES);
 			}
 		});
+		freePlayers(level, base);
+	}
+
+	/** The trunk is wide, so a player standing close would be stuck inside the wood: move them out to the side. */
+	private static void freePlayers(ServerLevel level, BlockPos base) {
+		for (ServerPlayer player : level.players()) {
+			double dx = player.getX() - (base.getX() + 0.5), dz = player.getZ() - (base.getZ() + 0.5);
+			if (player.isSpectator() || dx * dx + dz * dz > 40 * 40 || level.noCollision(player)) {
+				continue;
+			}
+			double length = Math.sqrt(dx * dx + dz * dz);
+			double ux = length < 0.01 ? 1 : dx / length, uz = length < 0.01 ? 0 : dz / length;
+			search:
+			for (int step = 1; step <= 40; step++) {
+				for (int up = 0; up <= 6; up++) {
+					if (level.noCollision(player, player.getBoundingBox().move(ux * step, up, uz * step))) {
+						player.teleportTo(player.getX() + ux * step, player.getY() + up, player.getZ() + uz * step);
+						break search;
+					}
+				}
+			}
+		}
 	}
 }

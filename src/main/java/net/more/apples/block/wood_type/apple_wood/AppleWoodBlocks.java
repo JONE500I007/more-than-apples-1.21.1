@@ -58,7 +58,7 @@ public class AppleWoodBlocks {
             properties -> new UntintedParticleLeavesBlock(
                     0.02f , ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xE6A96B), AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     registerIdBlock("fruit_golden_apple_leaves", Blocks.OAK_LEAVES)));
-    // Mother of Apple Trees: four of these in a 2x2 square grow the giant tree (oak sapling look for now)
+    // Mother of Apple Trees: one of these grows the giant tree (oak sapling look for now)
     public static final Block MOTHER_OF_APPLE_TREES_SAPLING = registerBlock("mother_of_apple_trees_sapling",
             properties -> new MotherTreeSaplingBlock(
                     registerIdBlock("mother_of_apple_trees_sapling", Blocks.OAK_SAPLING)));

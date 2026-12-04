@@ -14,11 +14,11 @@ import java.util.Random;
  *
  * <p>The tree, from the bottom up:
  * <ul>
- *   <li><b>Roots</b>: 6-9 thick roots that spread out over the ground and dive into it (32-40 blocks across).</li>
- *   <li><b>Trunk</b>: thick at the bottom with a flared foot, thinner at the top, leaning and twisting a little.</li>
+ *   <li><b>Roots</b>: 6-9 thick roots that spread far over the ground and dive deep into it.</li>
+ *   <li><b>Trunk</b>: thick at the bottom with a flared foot and a ragged underside, thinner at the top, leaning and twisting a little.</li>
  *   <li><b>Limbs</b>: 6-8 big limbs from 42% of the height up, nearly flat, each with two side branches.</li>
  *   <li><b>Canopy</b>: flat, wide leaf "pads" at the end of every branch, layers of leaves around the trunk and a
- *       big pad on top (32-44 across).</li>
+ *       big pad on top (32-44 across), with vines hanging from the edges.</li>
  * </ul>
  * The whole tree is 70-95 blocks tall.
  *
@@ -27,6 +27,11 @@ import java.util.Random;
 public final class MotherTreeShape {
 	public static final byte LEAVES = 1;
 	public static final byte WOOD = 2;
+	/** Vines, named after the side the leaves they hang on are. */
+	public static final byte VINE_NORTH = 3;
+	public static final byte VINE_SOUTH = 4;
+	public static final byte VINE_WEST = 5;
+	public static final byte VINE_EAST = 6;
 
 	/** Shapes are reused while the chunks around one tree generate (each chunk asks for the same tree). */
 	private static final Map<Long, MotherTreeShape> CACHE = new LinkedHashMap<>(16, 0.75F, true) {
@@ -38,6 +43,8 @@ public final class MotherTreeShape {
 
 	private final long seed;
 	private final Map<Long, Byte> blocks = new HashMap<>();
+	/** Kept in order, top of each strand first: a vine needs the one above it to be there already. */
+	private final Map<Long, Byte> vines = new LinkedHashMap<>();
 	private int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
 	private int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
 	private int height;
@@ -63,12 +70,20 @@ public final class MotherTreeShape {
 	// Results
 	// ------------------------------------------------------------------------------------------
 
-	/** Calls {@code action} for every block: x, y, z relative to the base of the trunk, and {@link #WOOD} or {@link #LEAVES}. */
+	/**
+	 * Calls {@code action} for every block: x, y, z relative to the base of the trunk, and the type. Wood and leaves
+	 * come first, then the vines (see {@link #isVine}).
+	 */
 	public void forEach(BlockAction action) {
 		for (Map.Entry<Long, Byte> entry : blocks.entrySet()) {
 			long key = entry.getKey();
 			action.accept(unpackX(key), unpackY(key), unpackZ(key), entry.getValue());
 		}
+		vines.forEach((key, type) -> action.accept(unpackX(key), unpackY(key), unpackZ(key), type));
+	}
+
+	public static boolean isVine(byte type) {
+		return type >= VINE_NORTH;
 	}
 
 	public int blockCount() {
@@ -112,22 +127,24 @@ public final class MotherTreeShape {
 		Trunk trunk = new Trunk(trunkHeight, leanAngle, leanAmount, twistAmount, twistTurns, twistPhase);
 
 		// ---- trunk ----
-		for (int y = -6; y <= trunkHeight; y++) {
-			double t = Math.max(0, (double) y / trunkHeight);
+		for (int y = 0; y <= trunkHeight; y++) {
+			double t = (double) y / trunkHeight;
 			double radius = topRadius + (baseRadius - topRadius) * Math.pow(1 - t, 1.3);
 			if (y < 9) {
-				radius += Math.pow((9 - Math.max(y, 0)) / 9.0, 2) * 3.0;  // flared foot
+				radius += Math.pow((9 - y) / 9.0, 2) * 3.0;  // flared foot
 			}
 			double[] c = trunk.center(t);
 			disc(c[0], y, c[2], radius, WOOD);
 		}
+
+		raggedBottom(trunk.center(0), baseRadius + 3.0);
 
 		// ---- roots: spread over the ground, thick, then sink in near their ends ----
 		int rootCount = 6 + random.nextInt(4);
 		double rootStart = random.nextDouble() * Math.PI * 2;
 		for (int i = 0; i < rootCount; i++) {
 			double angle = rootStart + i * (Math.PI * 2 / rootCount) + (random.nextDouble() - 0.5) * 0.5;
-			double length = 10 + random.nextDouble() * 6;           // with the foot: 32-40 across
+			double length = 18 + random.nextDouble() * 9;
 			double startY = 1.5 + random.nextDouble() * 2.5;
 			double wobble = (random.nextDouble() - 0.5) * 4;
 			double dx = Math.cos(angle), dz = Math.sin(angle);
@@ -139,13 +156,13 @@ public final class MotherTreeShape {
 				double side = Math.sin(f * Math.PI) * wobble;
 				double x = base[0] + dx * (reach0 + s) - dz * side;
 				double z = base[2] + dz * (reach0 + s) + dx * side;
-				double y = startY - s * 0.12 - f * f * f * 5;        // stays on the ground, dives in at the end
+				double y = startY - s * 0.12 - f * f * f * 7;        // stays on the ground, dives in at the end
 				ball(x, y, z, 3.0 - 2.2 * f, WOOD);
-				if (Math.abs(f - 0.5) < 0.03) { midX = x; midY = y; midZ = z; }
+				if (Math.abs(f - 0.4) < 0.02) { midX = x; midY = y; midZ = z; }
 			}
 			if (random.nextInt(3) > 0) {                              // a smaller side root
 				double sideAngle = angle + (random.nextBoolean() ? 0.8 : -0.8);
-				line(midX, midY, midZ, midX + Math.cos(sideAngle) * 7, midY - 1.5, midZ + Math.sin(sideAngle) * 7, 1.4, 0.6, WOOD);
+				line(midX, midY, midZ, midX + Math.cos(sideAngle) * 11, midY - 2.5, midZ + Math.sin(sideAngle) * 11, 1.4, 0.6, WOOD);
 			}
 		}
 
@@ -195,6 +212,52 @@ public final class MotherTreeShape {
 		double crownY = height - 5;
 		line(top[0], trunkHeight, top[2], top[0], crownY - 2, top[2], topRadius, 1.2, WOOD);
 		pad(top[0], crownY, top[2], 9 + random.nextDouble() * 2, 4.0 + random.nextDouble() * 0.8, random);
+
+		hangVines();
+	}
+
+	/** Under the foot: every column goes down a different depth (deeper in the middle), so it isn't a flat cut. */
+	private void raggedBottom(double[] center, double radius) {
+		int r = (int) Math.ceil(radius);
+		for (int x = -r; x <= r; x++) {
+			for (int z = -r; z <= r; z++) {
+				int bx = (int) Math.floor(center[0] + x), bz = (int) Math.floor(center[2] + z);
+				double distance = Math.hypot(bx + 0.5 - center[0], bz + 0.5 - center[2]) / radius;
+				if (distance <= 1) {
+					int depth = 3 + (int) (noise(bx, 0, bz) * 6 + (1 - distance) * 1.5);
+					for (int y = 1; y <= depth; y++) {
+						put(bx, -y, bz, WOOD);
+					}
+				}
+			}
+		}
+	}
+
+	/** Vines on the lower edges of the leaf pads, 2-7 blocks long. */
+	private void hangVines() {
+		int[][] sides = {{0, 1, VINE_NORTH}, {0, -1, VINE_SOUTH}, {1, 0, VINE_WEST}, {-1, 0, VINE_EAST}};
+		long[] keys = blocks.keySet().stream().mapToLong(Long::longValue).sorted().toArray();
+		for (long key : keys) {
+			int x = unpackX(key), y = unpackY(key), z = unpackZ(key);
+			if (blocks.get(key) != LEAVES || blocks.containsKey(pack(x, y - 1, z))) {
+				continue;                                    // only leaves with nothing underneath
+			}
+			for (int[] side : sides) {
+				int vx = x + side[0], vz = z + side[1];       // next to the leaf block
+				if (blocks.containsKey(pack(vx, y, vz)) || noise(vx, y + side[2] * 1000, vz) > 0.06) {
+					continue;
+				}
+				int length = 2 + (int) (noise(vx, y - 5000, vz) * 6);
+				for (int k = 0; k < length; k++) {
+					long at = pack(vx, y - k, vz);
+					if (blocks.containsKey(at) || vines.containsKey(at)) {
+						break;
+					}
+					vines.put(at, (byte) side[2]);
+					include(vx, y - k, vz);
+				}
+			}
+		}
 	}
 
 	/** The middle of the trunk at height fraction t (0 = bottom, 1 = top). */
@@ -222,16 +285,6 @@ public final class MotherTreeShape {
 						put(bx, by, bz, LEAVES);
 					}
 				}
-			}
-		}
-		// a few hanging bits under the pad
-		int hanging = 3 + random.nextInt(4);
-		for (int i = 0; i < hanging; i++) {
-			double a = random.nextDouble() * Math.PI * 2, dist = random.nextDouble() * radius * 0.8;
-			int hx = (int) Math.floor(cx + Math.cos(a) * dist), hz = (int) Math.floor(cz + Math.sin(a) * dist);
-			int len = 1 + random.nextInt(3);
-			for (int k = 1; k <= len; k++) {
-				put(hx, (int) Math.floor(cy - halfHeight * 0.7) - k, hz, LEAVES);
 			}
 		}
 	}
@@ -304,9 +357,13 @@ public final class MotherTreeShape {
 		Byte old = blocks.get(key);
 		if (old == null || type > old) {
 			blocks.put(key, type);
-			minX = Math.min(minX, x); minY = Math.min(minY, y); minZ = Math.min(minZ, z);
-			maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); maxZ = Math.max(maxZ, z);
+			include(x, y, z);
 		}
+	}
+
+	private void include(int x, int y, int z) {
+		minX = Math.min(minX, x); minY = Math.min(minY, y); minZ = Math.min(minZ, z);
+		maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); maxZ = Math.max(maxZ, z);
 	}
 
 	private static long pack(int x, int y, int z) {

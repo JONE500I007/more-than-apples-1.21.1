@@ -6,7 +6,9 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
@@ -33,6 +35,17 @@ final class MotherTreeReplace {
 				|| state.is(BlockTags.FLOWERS)            // pink petals, wildflowers, other flowers
 				|| state.is(BlockTags.SUBSTRATE_OVERWORLD)  // dirt, grass block, podzol, mycelium, mud, moss, ...
 				|| state.canBeReplaced();
+	}
+
+	/** The vine block for one of the shape's vine types (the side it hangs on). */
+	static BlockState vine(byte type) {
+		BooleanProperty side = switch (type) {
+			case MotherTreeShape.VINE_NORTH -> VineBlock.NORTH;
+			case MotherTreeShape.VINE_SOUTH -> VineBlock.SOUTH;
+			case MotherTreeShape.VINE_WEST -> VineBlock.WEST;
+			default -> VineBlock.EAST;
+		};
+		return Blocks.VINE.defaultBlockState().setValue(side, true);
 	}
 
 	/**

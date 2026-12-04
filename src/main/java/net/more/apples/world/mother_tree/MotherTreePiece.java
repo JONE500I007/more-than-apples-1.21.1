@@ -77,7 +77,12 @@ public class MotherTreePiece extends StructurePiece {
 				return;                                    // another chunk places this block
 			}
 			BlockState current = level.getBlockState(pos);
-			if (type == MotherTreeShape.WOOD) {
+			if (MotherTreeShape.isVine(type)) {
+				// no canSurvive check: the leaves it hangs on may be in a chunk that isn't placed yet
+				if (current.isAir()) {
+					level.setBlock(pos, MotherTreeReplace.vine(type), 2);
+				}
+			} else if (type == MotherTreeShape.WOOD) {
 				// wood goes through the ground (roots, foot) but never through bedrock and the like
 				if (!current.is(BlockTags.FEATURES_CANNOT_REPLACE) && !current.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) {
 					MotherTreeReplace.set(level, pos, current, WOOD);
