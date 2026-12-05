@@ -27,7 +27,7 @@ import net.more.apples.structure.custom.ModStructureTypes;
 public class PrimordialAppleTreePiece extends StructurePiece {
 	/** Oak wood; the leaves are the tree's own block (oak look) so they can be far from the wood without decaying. */
 	static final BlockState WOOD = Blocks.OAK_WOOD.defaultBlockState();
-	static final BlockState LEAVES = AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES.defaultBlockState();
+	static final BlockState LEAVES = AppleWoodBlocks.PRIMORDIAL_APPLE_LEAVES.defaultBlockState();
 
 	static BlockState leaf(PrimordialAppleTreeShape shape, int x, int y, int z) {
 		return LEAVES.setValue(AncientAppleLeavesBlock.DISTANCE, shape.leafDistance(x, y, z));

@@ -1,0 +1,5 @@
+// 26.3	-999999999-01-01T00:00:00	More Than Apples/minecraft:fishing Loot Table
+ab0489b76ed0b55f2641e5afe3a4e097864f7478 data/more-than-apples/loot_table/gameplay/fishing/apple_biome_fish.json
+c0318c6666844140f2adee16b82fad4a6a74bb26 data/more-than-apples/loot_table/gameplay/fishing/apple_biome_treasure.json
+24cd28d967ffb3d83e96863279710a6bc4ed80c0 data/more-than-apples/loot_table/gameplay/fishing/normal_fish.json
+1b81f0268d37789acf8fb06a0c1c538217efe187 data/more-than-apples/loot_table/gameplay/fishing/normal_treasure.json

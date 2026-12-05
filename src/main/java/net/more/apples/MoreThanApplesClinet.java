@@ -21,13 +21,26 @@ import java.util.List;
 public class MoreThanApplesClinet implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        // Warn before planting the Mother Apple Sapling. The text is only in the lang files: the lines are
+        // tooltip.more-than-apples.mother_apple_sapling.1, .2, .3 ... as many as there are.
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
+            if (stack.getItem() == AppleWoodBlocks.MOTHER_APPLE_SAPLING.asItem()) {
+                String key = "tooltip.more-than-apples.mother_apple_sapling.";
+                for (int line = 1; net.minecraft.locale.Language.getInstance().has(key + line); line++) {
+                    lines.add(Component.translatable(key + line)
+                            .withStyle(line == 1 ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.RED));
+                }
+            }
+        });
+
         BlockColorRegistry.register(List.of(new FoliageTintSource()),
                 AppleWoodBlocks.APPLE_LEAVES,
                 AppleWoodBlocks.FRUIT_APPLE_LEAVES,
                 AppleWoodBlocks.GOLDEN_APPLE_LEAVES,
                 AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES,
-                AppleWoodBlocks.MOTHER_TREE_LEAVES,
-                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES,
+                AppleWoodBlocks.MOTHER_APPLE_LEAVES,
+                AppleWoodBlocks.PRIMORDIAL_APPLE_LEAVES,
+                AppleWoodBlocks.HOLLOW_VEIL_APPLE_LEAVES,
 
                 AncientAppleWoodBlocks.ANCIENT_APPLE_LEAVES,
                 AncientAppleWoodBlocks.APPLE_LEAF_LITTER);

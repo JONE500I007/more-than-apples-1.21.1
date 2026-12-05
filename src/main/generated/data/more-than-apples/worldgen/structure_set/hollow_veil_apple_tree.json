@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20261206,
+    "separation": 5,
+    "spacing": 7
+  },
+  "structures": [
+    {
+      "structure": "more-than-apples:hollow_veil_apple_tree",
+      "weight": 1
+    }
+  ]
+}

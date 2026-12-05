@@ -88,15 +88,17 @@ public final class AppleTags {
                 AppleWoodBlocks.FRUIT_APPLE_LEAVES,
                 AppleWoodBlocks.GOLDEN_APPLE_LEAVES,
                 AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES,
-                AppleWoodBlocks.MOTHER_TREE_LEAVES,
-                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES);
+                AppleWoodBlocks.MOTHER_APPLE_LEAVES,
+                AppleWoodBlocks.PRIMORDIAL_APPLE_LEAVES,
+                AppleWoodBlocks.HOLLOW_VEIL_APPLE_LEAVES);
 
         // --- Saplings ---
         provider.addToTag(BlockTags.SAPLINGS,
                 AppleWoodBlocks.APPLE_SAPLING,
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING,
-                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING,
-                AppleWoodBlocks.MOTHER_TREE_SAPLING);
+                AppleWoodBlocks.PRIMORDIAL_APPLE_SAPLING,
+                AppleWoodBlocks.HOLLOW_VEIL_APPLE_SAPLING,
+                AppleWoodBlocks.MOTHER_APPLE_SAPLING);
 
         // --- Signs ---
         provider.addToTag(BlockTags.STANDING_SIGNS,
@@ -183,15 +185,17 @@ public final class AppleTags {
                 AppleWoodBlocks.FRUIT_APPLE_LEAVES.asItem(),
                 AppleWoodBlocks.GOLDEN_APPLE_LEAVES.asItem(),
                 AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES.asItem(),
-                AppleWoodBlocks.MOTHER_TREE_LEAVES.asItem(),
-                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES.asItem());
+                AppleWoodBlocks.MOTHER_APPLE_LEAVES.asItem(),
+                AppleWoodBlocks.PRIMORDIAL_APPLE_LEAVES.asItem(),
+                AppleWoodBlocks.HOLLOW_VEIL_APPLE_LEAVES.asItem());
 
         // --- Saplings ---
         provider.addToTag(ItemTags.SAPLINGS,
                 AppleWoodBlocks.APPLE_SAPLING.asItem(),
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING.asItem(),
-                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING.asItem(),
-                AppleWoodBlocks.MOTHER_TREE_SAPLING.asItem());
+                AppleWoodBlocks.PRIMORDIAL_APPLE_SAPLING.asItem(),
+                AppleWoodBlocks.HOLLOW_VEIL_APPLE_SAPLING.asItem(),
+                AppleWoodBlocks.MOTHER_APPLE_SAPLING.asItem());
 
         // --- Signs ---
         provider.addToTag(ItemTags.SIGNS,

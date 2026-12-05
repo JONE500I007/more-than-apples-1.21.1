@@ -5,12 +5,13 @@ import java.io.File;
 import javax.imageio.ImageIO;
 
 import net.more.apples.structure.structures.ancient_tree.AncientTreeShape;
+import net.more.apples.structure.structures.hollow_veil_apple_tree.HollowVeilAppleTreeShape;
 import net.more.apples.structure.structures.primordial_apple_tree.PrimordialAppleTreeShape;
 
 /**
  * Draws a Primordial Apple Tree or an Ancient Apple Tree from the front, the side and the top, without starting the game.
- * Build first (gradlew compileJava), then: java -cp build/classes/java/main tools/TreePreview.java [seed] [ancient]
- * The picture goes to build/tree-preview/tree-SEED.png (ancient-SEED.png). The line in the side views is ground level.
+ * Build first (gradlew compileJava), then: java -cp build/classes/java/main tools/TreePreview.java [seed] [ancient|hollow]
+ * The picture goes to build/tree-preview/tree-SEED.png (ancient-SEED.png, hollow-SEED.png). The line in the side views is ground level.
  */
 public class TreePreview {
 	private static final int SCALE = 6, GAP = 40, TOP = 24;
@@ -18,7 +19,8 @@ public class TreePreview {
 	public static void main(String[] args) throws Exception {
 		long seed = args.length > 0 ? Long.parseLong(args[0]) : new java.util.Random().nextLong();
 		boolean ancient = args.length > 1 && args[1].equals("ancient");
-		Tree tree = ancient ? Tree.of(AncientTreeShape.of(seed)) : Tree.of(PrimordialAppleTreeShape.of(seed));
+		boolean hollow = args.length > 1 && args[1].equals("hollow");
+		Tree tree = hollow ? Tree.of(HollowVeilAppleTreeShape.of(seed)) : ancient ? Tree.of(AncientTreeShape.of(seed)) : Tree.of(PrimordialAppleTreeShape.of(seed));
 
 		int width = tree.maxX() - tree.minX() + 1, depth = tree.maxZ() - tree.minZ() + 1;
 		int tall = tree.maxY() - tree.minY() + 1;
@@ -50,7 +52,7 @@ public class TreePreview {
 				+ "   below ground " + -tree.minY(), GAP, imageH - 12);
 		g.dispose();
 
-		File file = new File("build/tree-preview/" + (ancient ? "ancient-" : "tree-") + seed + ".png");
+		File file = new File("build/tree-preview/" + (hollow ? "hollow-" : ancient ? "ancient-" : "tree-") + seed + ".png");
 		file.getParentFile().mkdirs();
 		ImageIO.write(image, "png", file);
 		System.out.println(file.getAbsolutePath());
@@ -65,6 +67,12 @@ public class TreePreview {
 
 		static Tree of(PrimordialAppleTreeShape s) {
 			return new Tree(s::forEach, s.minX(), s.maxX(), s.minY(), s.maxY(), s.minZ(), s.maxZ());
+		}
+
+		static Tree of(HollowVeilAppleTreeShape s) {
+			return new Tree(action -> s.forEach((x, y, z, type) -> action.accept(x, y, z,
+					type == HollowVeilAppleTreeShape.WOOD ? PrimordialAppleTreeShape.WOOD : PrimordialAppleTreeShape.LEAVES)),
+					s.minX(), s.maxX(), s.minY(), s.maxY(), s.minZ(), s.maxZ());
 		}
 
 		static Tree of(AncientTreeShape s) {

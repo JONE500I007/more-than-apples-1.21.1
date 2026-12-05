@@ -97,10 +97,12 @@ public class CreativeModeBlockTabs {
                     entrise.accept(GOLDEN_APPLE_LEAVES);
                     entrise.accept(FRUIT_GOLDEN_APPLE_LEAVES);
                     entrise.accept(GOLDEN_APPLE_SAPLING);
-                    entrise.accept(PRIMORDIAL_APPLE_TREE_LEAVES);
-                    entrise.accept(PRIMORDIAL_APPLE_TREE_SAPLING);
-                    entrise.accept(MOTHER_TREE_LEAVES);
-                    entrise.accept(MOTHER_TREE_SAPLING);
+                    entrise.accept(PRIMORDIAL_APPLE_LEAVES);
+                    entrise.accept(HOLLOW_VEIL_APPLE_LEAVES);
+                    entrise.accept(PRIMORDIAL_APPLE_SAPLING);
+                    entrise.accept(HOLLOW_VEIL_APPLE_SAPLING);
+                    entrise.accept(MOTHER_APPLE_LEAVES);
+                    entrise.accept(MOTHER_APPLE_SAPLING);
 
                     entrise.accept(TEST_APPLE_LOG);
                     entrise.accept(TEST_APPLE_LEAVES);

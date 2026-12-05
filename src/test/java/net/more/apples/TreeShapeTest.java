@@ -14,8 +14,8 @@ import java.util.regex.Pattern;
 import net.more.apples.structure.structures.ancient_tree.AncientTreeShape;
 import net.minecraft.core.BlockPos;
 import net.more.apples.structure.growth.GrowingTree;
-import net.more.apples.structure.structures.mother_tree.MotherTreeGrowing;
-import net.more.apples.structure.structures.mother_tree.MotherTreeShape;
+import net.more.apples.structure.structures.mother_apple_tree.MotherAppleTreeGrowing;
+import net.more.apples.structure.structures.mother_apple_tree.MotherAppleTreeShape;
 import net.more.apples.structure.structures.primordial_apple_tree.PrimordialAppleTreeShape;
 import org.junit.jupiter.api.Test;
 
@@ -23,13 +23,13 @@ import org.junit.jupiter.api.Test;
 class TreeShapeTest {
 	/** Blocks above a planting spot on ordinary ground (y 64) under the raised ceiling (y 511). */
 	private static final int ROOM = 511 - 64 - 1;
-	private static final int REACH = MotherTreeShape.MAX_REACH;
+	private static final int REACH = MotherAppleTreeShape.MAX_REACH;
 
 	private static String key(int x, int y, int z) {
 		return x + "," + y + "," + z;
 	}
 
-	private static Map<String, Byte> area(MotherTreeShape tree, int x0, int z0, int x1, int z1) {
+	private static Map<String, Byte> area(MotherAppleTreeShape tree, int x0, int z0, int x1, int z1) {
 		Map<String, Byte> blocks = new HashMap<>();
 		tree.forEachIn(x0, z0, x1, z1, (x, y, z, type) ->
 				assertEquals(null, blocks.put(key(x, y, z), type), "same block given twice"));
@@ -38,17 +38,17 @@ class TreeShapeTest {
 
 	@Test
 	void motherSameSeedSameTree() {
-		Map<String, Byte> first = area(MotherTreeShape.of(11, ROOM), -48, -48, 47, 47);
+		Map<String, Byte> first = area(MotherAppleTreeShape.of(11, ROOM), -48, -48, 47, 47);
 		for (long other = 100; other < 110; other++) {
-			MotherTreeShape.of(other, ROOM);                     // push seed 11 out of the cache
+			MotherAppleTreeShape.of(other, ROOM);                     // push seed 11 out of the cache
 		}
-		assertEquals(first, area(MotherTreeShape.of(11, ROOM), -48, -48, 47, 47));
-		assertNotEquals(first, area(MotherTreeShape.of(12, ROOM), -48, -48, 47, 47));
+		assertEquals(first, area(MotherAppleTreeShape.of(11, ROOM), -48, -48, 47, 47));
+		assertNotEquals(first, area(MotherAppleTreeShape.of(12, ROOM), -48, -48, 47, 47));
 	}
 
 	@Test
 	void motherPiecesMakeTheSameTreeAsOneBigArea() {
-		MotherTreeShape tree = MotherTreeShape.of(5, ROOM);
+		MotherAppleTreeShape tree = MotherAppleTreeShape.of(5, ROOM);
 		Map<String, Byte> pieces = new HashMap<>();
 		for (int x = 24; x < 56; x += 8) {
 			for (int z = -16; z < 16; z += 8) {
@@ -61,10 +61,10 @@ class TreeShapeTest {
 	/** The tree grows layer by layer from the bottom: the layers together must be the whole area. */
 	@Test
 	void motherLayersMakeTheSameTree() {
-		MotherTreeShape tree = MotherTreeShape.of(5, ROOM);
+		MotherAppleTreeShape tree = MotherAppleTreeShape.of(5, ROOM);
 		for (int[] corner : new int[][] {{-8, -8}, {24, -16}, {96, 40}}) {
 			Map<String, Byte> layers = new HashMap<>();
-			for (int y = -160; y <= MotherTreeShape.MAX_HEIGHT; y += 8) {
+			for (int y = -160; y <= MotherAppleTreeShape.MAX_HEIGHT; y += 8) {
 				tree.forEachIn(corner[0], corner[1], corner[0] + 15, corner[1] + 15, y, y + 7,
 						(x, by, z, type) -> assertEquals(null, layers.put(key(x, by, z), type), "same block given twice"));
 			}
@@ -76,8 +76,8 @@ class TreeShapeTest {
 	@Test
 	void motherStaysInsideItsLimits() {
 		for (long seed = 1; seed <= 20; seed++) {
-			MotherTreeShape tree = MotherTreeShape.of(seed, ROOM);
-			assertTrue(tree.height() >= 340 && tree.height() <= MotherTreeShape.MAX_HEIGHT, "height " + tree.height());
+			MotherAppleTreeShape tree = MotherAppleTreeShape.of(seed, ROOM);
+			assertTrue(tree.height() >= 340 && tree.height() <= MotherAppleTreeShape.MAX_HEIGHT, "height " + tree.height());
 			assertTrue(tree.trunkWidth() >= 55 && tree.trunkWidth() <= 85, "trunk " + tree.trunkWidth());
 			assertTrue(tree.maxY() <= ROOM, "top " + tree.maxY());
 			// from ground at y 64 the very tips may reach the bedrock layer (they are just left out there)
@@ -87,16 +87,16 @@ class TreeShapeTest {
 
 	@Test
 	void motherShrinksUnderALowCeiling() {
-		MotherTreeShape tree = MotherTreeShape.of(3, MotherTreeShape.MIN_HEIGHT);
-		assertEquals(MotherTreeShape.MIN_HEIGHT, tree.height());
-		assertTrue(tree.maxY() <= MotherTreeShape.MIN_HEIGHT);
+		MotherAppleTreeShape tree = MotherAppleTreeShape.of(3, MotherAppleTreeShape.MIN_HEIGHT);
+		assertEquals(MotherAppleTreeShape.MIN_HEIGHT, tree.height());
+		assertTrue(tree.maxY() <= MotherAppleTreeShape.MIN_HEIGHT);
 	}
 
 	@Test
 	void motherSideRootsGoAsDeepAsTheMiddle() {
 		for (long seed = 1; seed <= 5; seed++) {
 			int[] deepest = {0, 0};                              // middle, sides
-			MotherTreeShape.of(seed, ROOM).forEachIn(-REACH, -REACH, REACH, REACH, (x, y, z, type) -> {
+			MotherAppleTreeShape.of(seed, ROOM).forEachIn(-REACH, -REACH, REACH, REACH, (x, y, z, type) -> {
 				int i = Math.hypot(x, z) < 40 ? 0 : Math.hypot(x, z) > 70 ? 1 : -1;
 				if (i >= 0) {
 					deepest[i] = Math.min(deepest[i], y);
@@ -110,7 +110,7 @@ class TreeShapeTest {
 	/** With the tree whole, no leaf may be too far from wood (it would decay as soon as something touched it). */
 	@Test
 	void motherLeavesAreCloseEnoughToWood() {
-		MotherTreeShape tree = MotherTreeShape.of(15, ROOM);
+		MotherAppleTreeShape tree = MotherAppleTreeShape.of(15, ROOM);
 		int side = 2 * REACH + 1, from = (int) (tree.height() * 0.55), tall = tree.maxY() - from + 1;
 		byte[] block = new byte[side * side * tall];           // 1 leaf not reached yet, 2 wood or reached
 		int[] queue = new int[block.length / 4];
@@ -121,7 +121,7 @@ class TreeShapeTest {
 				return;
 			}
 			int i = ((x + REACH) * side + (z + REACH)) * tall + (y - from);
-			if (type == MotherTreeShape.WOOD) {
+			if (type == MotherAppleTreeShape.WOOD) {
 				block[i] = 2;
 				queue[end[0]++] = i;
 			} else {
@@ -132,7 +132,7 @@ class TreeShapeTest {
 		int[] step = {1, -1, tall, -tall, tall * side, -tall * side};
 		int read = 0;
 		long reached = 0;
-		for (int distance = 1; distance <= MotherTreeShape.MAX_DISTANCE; distance++) {
+		for (int distance = 1; distance <= MotherAppleTreeShape.MAX_DISTANCE; distance++) {
 			for (int stop = end[0]; read < stop; read++) {
 				for (int s : step) {
 					int n = queue[read] + s;
@@ -161,11 +161,11 @@ class TreeShapeTest {
 	 */
 	@Test
 	void motherLeafDistancesAgreeWithTheNeighbours() {
-		MotherTreeShape tree = MotherTreeShape.of(15, ROOM);
+		MotherAppleTreeShape tree = MotherAppleTreeShape.of(15, ROOM);
 		Map<String, Byte> blocks = area(tree, 66, -24, 113, 23);
 		long[] checked = {0, 0};
 		blocks.forEach((position, type) -> {
-			if (type == MotherTreeShape.WOOD || type == MotherTreeShape.MAX_DISTANCE) {
+			if (type == MotherAppleTreeShape.WOOD || type == MotherAppleTreeShape.MAX_DISTANCE) {
 				return;
 			}
 			String[] p = position.split(",");
@@ -177,7 +177,7 @@ class TreeShapeTest {
 			for (int[] s : new int[][] {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}}) {
 				Byte n = blocks.get(key(x + s[0], y + s[1], z + s[2]));
 				if (n != null) {
-					nearest = Math.min(nearest, n == MotherTreeShape.WOOD ? 0 : n);
+					nearest = Math.min(nearest, n == MotherAppleTreeShape.WOOD ? 0 : n);
 				}
 			}
 			checked[0]++;
@@ -192,11 +192,11 @@ class TreeShapeTest {
 	/** After a world is opened again the shape is built anew: every part must be what it was, block for block. */
 	@Test
 	void motherPartsAreTheSameAfterBuildingTheShapeAgain() {
-		MotherTreeGrowing growing = new MotherTreeGrowing();
+		MotherAppleTreeGrowing growing = new MotherAppleTreeGrowing();
 		BlockPos base = new BlockPos(1003, 64, -517);
 		java.util.List<Integer> indices = new java.util.ArrayList<>();
 		for (int i = 0; i < growing.parts() && indices.size() < 60; i += 997) {
-			if (growing.hasBlocks(21, base, ROOM, i)) {
+			if (growing.hasBlocks(21, base, ROOM, i, -64, 511)) {
 				indices.add(i);
 			}
 		}
@@ -205,7 +205,7 @@ class TreeShapeTest {
 		java.util.List<GrowingTree.Part> before = indices.stream().map(i -> growing.part(21, base, ROOM, i)).toList();
 		growing.finished(21, ROOM);
 		for (long other = 100; other < 110; other++) {
-			MotherTreeShape.of(other, ROOM);
+			MotherAppleTreeShape.of(other, ROOM);
 		}
 		for (int k = 0; k < indices.size(); k++) {
 			GrowingTree.Part now = growing.part(21, base, ROOM, indices.get(k));
@@ -218,11 +218,11 @@ class TreeShapeTest {
 	/** Parts said to be empty are skipped: none of them may have a block. */
 	@Test
 	void motherSkippedPartsAreReallyEmpty() {
-		MotherTreeGrowing growing = new MotherTreeGrowing();
+		MotherAppleTreeGrowing growing = new MotherAppleTreeGrowing();
 		BlockPos base = new BlockPos(5, 64, 9);
 		int empty = 0, checked = 0;
 		for (int i = 0; i < growing.parts(); i++) {
-			if (!growing.hasBlocks(15, base, ROOM, i)) {
+			if (!growing.hasBlocks(15, base, ROOM, i, -200, 600)) {
 				if (empty++ % 251 == 0) {
 					assertEquals(0, growing.part(15, base, ROOM, i).size(), "skipped part " + i + " has blocks");
 					checked++;
@@ -235,7 +235,7 @@ class TreeShapeTest {
 	@Test
 	void motherCost() {
 		long start = System.nanoTime();
-		MotherTreeShape tree = MotherTreeShape.of(777, ROOM);
+		MotherAppleTreeShape tree = MotherAppleTreeShape.of(777, ROOM);
 		double build = (System.nanoTime() - start) / 1e6;
 		long[] total = {0};
 		double worst = 0, sum = 0;

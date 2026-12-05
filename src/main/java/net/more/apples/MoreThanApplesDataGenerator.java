@@ -34,6 +34,9 @@ public class MoreThanApplesDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModLootBlockDrop::new);
+		pack.addProvider(net.more.apples.datagen.provider.ModFishingLootProvider::new);
+		pack.addProvider((net.fabricmc.fabric.api.datagen.v1.FabricPackOutput output) ->
+				new net.more.apples.datagen.provider.ModFishingChooserProvider(output));
 
 		pack.addProvider(ModModelProvider::new);
 

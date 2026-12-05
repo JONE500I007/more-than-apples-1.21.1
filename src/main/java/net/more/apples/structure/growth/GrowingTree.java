@@ -22,8 +22,11 @@ public interface GrowingTree {
 
 	Part part(long seed, BlockPos base, int heightLimit, int index);
 
-	/** False for a part without any block: it is skipped, and its chunk isn't loaded for it. */
-	default boolean hasBlocks(long seed, BlockPos base, int heightLimit, int index) {
+	/**
+	 * False for a part without any block between the world's bottom ({@code minY}) and top ({@code maxY}): it is
+	 * skipped, and its chunk isn't loaded for it.
+	 */
+	default boolean hasBlocks(long seed, BlockPos base, int heightLimit, int index, int minY, int maxY) {
 		return true;
 	}
 
@@ -39,6 +42,6 @@ public interface GrowingTree {
 	default void finished(long seed, int heightLimit) {
 	}
 
-	/** Places one block of a part, if the world allows it there. */
-	void place(ServerLevel level, long seed, BlockPos base, int heightLimit, Part part, int i, BlockPos pos);
+	/** Places one block of a part, if the world allows it there. False if nothing was placed. */
+	boolean place(ServerLevel level, long seed, BlockPos base, int heightLimit, Part part, int i, BlockPos pos);
 }

@@ -12,6 +12,7 @@ afe75bfc3fef48a5fff93787d83d3310669e4658 data/minecraft/tags/worldgen/biome/spaw
 3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/water_on_map_outlines.json
 67262bf0ee0a0b5da4c2eb9ffae1618d272fb3c6 data/more-than-apples/tags/worldgen/biome/has_structure/ancient_apple_tree.json
 a053eff4bd26b67c251ccf59a66ab8a98bbe5f6b data/more-than-apples/tags/worldgen/biome/has_structure/badlands_hideout.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/more-than-apples/tags/worldgen/biome/has_structure/hollow_veil_apple_tree.json
 00ed1c9bc3feb60242946c44bd59f08e2be980d4 data/more-than-apples/tags/worldgen/biome/has_structure/just_test.json
-35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/more-than-apples/tags/worldgen/biome/has_structure/mother_tree.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/more-than-apples/tags/worldgen/biome/has_structure/mother_apple_tree.json
 3187a40dc18ff3f098bed7eccf3963103136c7c8 data/more-than-apples/tags/worldgen/biome/has_structure/primordial_apple_tree.json

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "more-than-apples:hollow_veil_apple_sapling"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

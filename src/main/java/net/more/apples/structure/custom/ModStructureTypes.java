@@ -6,8 +6,10 @@ import net.more.apples.structure.structures.ancient_tree.AncientTreeStructure;
 import net.more.apples.structure.structures.primordial_apple_tree.PrimordialAppleTreePiece;
 import net.more.apples.structure.structures.primordial_apple_tree.PrimordialAppleTreeStructure;
 
-import net.more.apples.structure.structures.mother_tree.MotherTreePiece;
-import net.more.apples.structure.structures.mother_tree.MotherTreeStructure;
+import net.more.apples.structure.structures.mother_apple_tree.MotherAppleTreePiece;
+import net.more.apples.structure.structures.mother_apple_tree.MotherAppleTreeStructure;
+import net.more.apples.structure.structures.hollow_veil_apple_tree.HollowVeilAppleTreePiece;
+import net.more.apples.structure.structures.hollow_veil_apple_tree.HollowVeilAppleTreeStructure;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -21,8 +23,11 @@ public class ModStructureTypes {
     public static StructurePieceType PRIMORDIAL_APPLE_TREE_PIECE;
     public static StructureType<AncientTreeStructure> ANCIENT_TREE;
     public static StructurePieceType ANCIENT_TREE_PIECE;
-    public static StructureType<MotherTreeStructure> MOTHER_TREE;
-    public static StructurePieceType MOTHER_TREE_PIECE;
+    public static StructureType<MotherAppleTreeStructure> MOTHER_APPLE_TREE;
+    public static StructurePieceType MOTHER_APPLE_TREE_PIECE;
+
+    public static StructureType<HollowVeilAppleTreeStructure> HOLLOW_VEIL_APPLE_TREE;
+    public static StructurePieceType HOLLOW_VEIL_APPLE_TREE_PIECE;
 
     public static void register() {
         FIXED_STRUCTURE = Registry.register(
@@ -50,15 +55,25 @@ public class ModStructureTypes {
                 Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "ancient_apple_tree"),
                 (StructurePieceType.ContextlessType) AncientTreePiece::new
         );
-        MOTHER_TREE = Registry.register(
+        MOTHER_APPLE_TREE = Registry.register(
                 BuiltInRegistries.STRUCTURE_TYPE,
-                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "mother_tree"),
-                () -> MotherTreeStructure.CODEC
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "mother_apple_tree"),
+                () -> MotherAppleTreeStructure.CODEC
         );
-        MOTHER_TREE_PIECE = Registry.register(
+        MOTHER_APPLE_TREE_PIECE = Registry.register(
                 BuiltInRegistries.STRUCTURE_PIECE,
-                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "mother_tree"),
-                (StructurePieceType.ContextlessType) MotherTreePiece::new
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "mother_apple_tree"),
+                (StructurePieceType.ContextlessType) MotherAppleTreePiece::new
+        );
+        HOLLOW_VEIL_APPLE_TREE = Registry.register(
+                BuiltInRegistries.STRUCTURE_TYPE,
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "hollow_veil_apple_tree"),
+                () -> HollowVeilAppleTreeStructure.CODEC
+        );
+        HOLLOW_VEIL_APPLE_TREE_PIECE = Registry.register(
+                BuiltInRegistries.STRUCTURE_PIECE,
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "hollow_veil_apple_tree"),
+                (StructurePieceType.ContextlessType) HollowVeilAppleTreePiece::new
         );
     }
 }

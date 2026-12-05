@@ -112,9 +112,13 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
                 Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/ancient_apple_tree")))
                 .add(AncientAppleBiome.ANCIENT_APPLE_WILDS);
 
-        // Mother Tree: no biome yet, so it doesn't generate by itself (/place and the sapling work).
+        // Hollow Veil Apple Tree: no biome yet (/place and the sapling work)
+        builder(TagKey.create(Registries.BIOME,
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/hollow_veil_apple_tree")));
+
+        // Mother Apple Tree: no biome yet, so it doesn't generate by itself (/place and the sapling work).
         // Add .add(...) here to let it appear in the world.
         builder(TagKey.create(Registries.BIOME,
-                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/mother_tree")));
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/mother_apple_tree")));
     }
 }

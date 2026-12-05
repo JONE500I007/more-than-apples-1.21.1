@@ -1,0 +1,3 @@
+// 26.3	-999999999-01-01T00:00:00	More Than Apples/Fishing tables that choose between the apple and the normal tables
+904c85d89d165320fa6748aeb978815eb5e46e54 data/minecraft/loot_table/gameplay/fishing/fish.json
+e23aa1c7671459aa9ba84327b30d54af50376305 data/minecraft/loot_table/gameplay/fishing/treasure.json

@@ -32,7 +32,8 @@ public class AncientTreeGrowing implements GrowingTree {
 	}
 
 	@Override
-	public void place(ServerLevel level, long seed, BlockPos base, int heightLimit, Part part, int i, BlockPos pos) {
+	public boolean place(ServerLevel level, long seed, BlockPos base, int heightLimit, Part part, int i, BlockPos pos) {
 		AncientTreeBlocks.place(level, pos, part.y()[i], part.type()[i]);
+		return true;
 	}
 }

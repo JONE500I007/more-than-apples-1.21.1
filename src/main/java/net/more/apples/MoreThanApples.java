@@ -53,9 +53,12 @@ public class MoreThanApples implements ModInitializer {
 		ModStructureTypes.register();
 		net.more.apples.structure.growth.TreeGrowth.register();
 		net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(
-				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.MOTHER_TREE_LEAVES, 30, 60);
+				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.MOTHER_APPLE_LEAVES, 30, 60);
 		net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(
-				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES, 30, 60);
+				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.PRIMORDIAL_APPLE_LEAVES, 30, 60);
+
+		net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(
+				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.HOLLOW_VEIL_APPLE_LEAVES, 30, 60);
 
 		// Biome regions (JONE500 Biome API)
 		ModBiomeRegions.register();

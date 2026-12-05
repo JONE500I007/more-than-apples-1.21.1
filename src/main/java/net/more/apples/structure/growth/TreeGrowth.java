@@ -11,11 +11,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -92,9 +94,20 @@ public class TreeGrowth extends SavedData {
 		});
 	}
 
-	/** Grows a tree where {@code base} is. */
+	/** Players this near hear that a tree has to wait. */
+	private static final int TELL_WITHIN = 128;
+
+	/** Grows a tree where {@code base} is. If one of its kind is still growing, it waits and players nearby are told. */
 	public static void start(ServerLevel level, TreeKind kind, BlockPos base, long seed, int heightLimit) {
 		TreeGrowth data = level.getDataStorage().computeIfAbsent(TYPE);
+		if (isGrowing(level, kind)) {
+			for (ServerPlayer player : level.players()) {
+				if (player.blockPosition().closerThan(base, TELL_WITHIN)) {
+					player.sendSystemMessage(Component.translatable("message.more-than-apples.tree_waiting")
+							.withStyle(ChatFormatting.GOLD));
+				}
+			}
+		}
 		data.jobs.add(new Job(kind, seed, base.immutable(), heightLimit, 0, 0));
 		data.setDirty();
 	}
@@ -103,6 +116,19 @@ public class TreeGrowth extends SavedData {
 	public static boolean isGrowing(ServerLevel level, TreeKind kind) {
 		TreeGrowth data = level.getDataStorage().get(TYPE);
 		return data != null && data.jobs.stream().anyMatch(job -> job.kind == kind);
+	}
+
+	/** For the tests: stops the trees growing at {@code base}, so none is saved with the world for the next run. */
+	public static void stopForTest(ServerLevel level, BlockPos base) {
+		TreeGrowth data = level.getDataStorage().computeIfAbsent(TYPE);
+		for (Job job : data.jobs) {
+			if (job.base.equals(base)) {
+				job.kind.tree.finished(job.seed, job.heightLimit);
+			}
+		}
+		data.jobs.removeIf(job -> job.base.equals(base));
+		data.cache.clear();
+		data.setDirty();
 	}
 
 	/** For the tests: saves the growing trees and reads them back, like closing and opening the world. */
@@ -149,14 +175,15 @@ public class TreeGrowth extends SavedData {
 			if (!tree.ready(job.seed, job.heightLimit, part)) {
 				break;                                       // still being worked out on another thread
 			}
-			if (!tree.hasBlocks(job.seed, job.base, job.heightLimit, part)) {
+			if (!tree.hasBlocks(job.seed, job.base, job.heightLimit, part, level.getMinY(), level.getMaxY())) {
 				part++;
 				next = 0;
 				continue;
 			}
 			GrowingTree.Part blocks = part(job, part);
 			while (next < blocks.size()) {
-				if (left == 0) {
+				// blocks that can't be placed cost no quota, so the time limit is checked here too
+				if (left == 0 || (next & 255) == 255 && next > job.next && System.nanoTime() >= end) {
 					break work;
 				}
 				pos.set(job.base.getX() + blocks.x()[next], job.base.getY() + blocks.y()[next], job.base.getZ() + blocks.z()[next]);
@@ -165,14 +192,16 @@ public class TreeGrowth extends SavedData {
 						level.getChunkSource().addTicketWithRadius(TICKET, ChunkPos.containing(pos), 0);
 						break work;                          // go on when the chunk is there
 					}
-					tree.place(level, job.seed, job.base, job.heightLimit, blocks, next, pos.immutable());
+					boolean placed = tree.place(level, job.seed, job.base, job.heightLimit, blocks, next, pos.immutable());
 					for (ServerPlayer player : near) {
 						if (player.getBoundingBox().intersects(pos.getX(), pos.getY(), pos.getZ(),
 								pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1)) {
 							inTheWay.add(player);
 						}
 					}
-					left--;
+					if (placed) {
+						left--;
+					}
 				}
 				next++;
 			}
@@ -200,7 +229,7 @@ public class TreeGrowth extends SavedData {
 		if (job.kind.tree instanceof ChunkParts parts) {
 			int asked = 0;
 			for (int i = part; i < Math.min(part + LOOK_AHEAD, job.kind.tree.parts()) && asked < AHEAD; i += parts.partsPerChunk()) {
-				if (job.kind.tree.hasBlocks(job.seed, job.base, job.heightLimit, i)) {
+				if (job.kind.tree.hasBlocks(job.seed, job.base, job.heightLimit, i, level.getMinY(), level.getMaxY())) {
 					level.getChunkSource().addTicketWithRadius(TICKET, parts.chunkOf(job.base, i), 0);
 					asked++;
 				}

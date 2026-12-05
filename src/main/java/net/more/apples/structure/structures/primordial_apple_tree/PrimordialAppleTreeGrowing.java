@@ -40,7 +40,7 @@ public class PrimordialAppleTreeGrowing implements GrowingTree {
 	}
 
 	@Override
-	public void place(ServerLevel level, long seed, BlockPos base, int heightLimit, Part part, int i, BlockPos pos) {
+	public boolean place(ServerLevel level, long seed, BlockPos base, int heightLimit, Part part, int i, BlockPos pos) {
 		byte type = part.type()[i];
 		BlockState current = level.getBlockState(pos);
 		boolean soft = PrimordialAppleTreeReplace.isSoft(current);
@@ -57,5 +57,6 @@ public class PrimordialAppleTreeGrowing implements GrowingTree {
 			PrimordialAppleTreeReplace.set(level, pos, current, PrimordialAppleTreePiece.leaf(
 					PrimordialAppleTreeShape.of(seed), part.x()[i], part.y()[i], part.z()[i]));
 		}
+		return true;
 	}
 }

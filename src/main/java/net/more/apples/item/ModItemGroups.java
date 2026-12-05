@@ -74,10 +74,12 @@ public class ModItemGroups {
                         entries.accept(AppleWoodBlocks.GOLDEN_APPLE_LEAVES);
                         entries.accept(AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES);
                         entries.accept(AppleWoodBlocks.GOLDEN_APPLE_SAPLING);
-                        entries.accept(AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES);
-                        entries.accept(AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING);
-                        entries.accept(AppleWoodBlocks.MOTHER_TREE_LEAVES);
-                        entries.accept(AppleWoodBlocks.MOTHER_TREE_SAPLING);
+                        entries.accept(AppleWoodBlocks.PRIMORDIAL_APPLE_LEAVES);
+                        entries.accept(AppleWoodBlocks.HOLLOW_VEIL_APPLE_LEAVES);
+                        entries.accept(AppleWoodBlocks.PRIMORDIAL_APPLE_SAPLING);
+                        entries.accept(AppleWoodBlocks.HOLLOW_VEIL_APPLE_SAPLING);
+                        entries.accept(AppleWoodBlocks.MOTHER_APPLE_LEAVES);
+                        entries.accept(AppleWoodBlocks.MOTHER_APPLE_SAPLING);
 
 
                         entries.accept(TestAppleWoodBlocks.TEST_APPLE_LOG);
