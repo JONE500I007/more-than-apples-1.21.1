@@ -87,13 +87,16 @@ public final class AppleTags {
                 AppleWoodBlocks.APPLE_LEAVES,
                 AppleWoodBlocks.FRUIT_APPLE_LEAVES,
                 AppleWoodBlocks.GOLDEN_APPLE_LEAVES,
-                AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES);
+                AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES,
+                AppleWoodBlocks.MOTHER_TREE_LEAVES,
+                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES);
 
         // --- Saplings ---
         provider.addToTag(BlockTags.SAPLINGS,
                 AppleWoodBlocks.APPLE_SAPLING,
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING,
-                AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING);
+                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING,
+                AppleWoodBlocks.MOTHER_TREE_SAPLING);
 
         // --- Signs ---
         provider.addToTag(BlockTags.STANDING_SIGNS,
@@ -179,13 +182,16 @@ public final class AppleTags {
                 AppleWoodBlocks.APPLE_LEAVES.asItem(),
                 AppleWoodBlocks.FRUIT_APPLE_LEAVES.asItem(),
                 AppleWoodBlocks.GOLDEN_APPLE_LEAVES.asItem(),
-                AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES.asItem());
+                AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES.asItem(),
+                AppleWoodBlocks.MOTHER_TREE_LEAVES.asItem(),
+                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES.asItem());
 
         // --- Saplings ---
         provider.addToTag(ItemTags.SAPLINGS,
                 AppleWoodBlocks.APPLE_SAPLING.asItem(),
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING.asItem(),
-                AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING.asItem());
+                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING.asItem(),
+                AppleWoodBlocks.MOTHER_TREE_SAPLING.asItem());
 
         // --- Signs ---
         provider.addToTag(ItemTags.SIGNS,

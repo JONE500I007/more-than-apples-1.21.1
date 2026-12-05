@@ -1,9 +1,17 @@
 // 26.3	-999999999-01-01T00:00:00	More Than Apples/Tags for minecraft:worldgen/biome
-cc617bad498955048c6d17e7c3aa26cd59f501ce data/minecraft/tags/worldgen/biome/is_overworld.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/allows_surface_slime_spawns.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_swamp.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/has_structure/trial_chambers.json
+0a7da4d916ae31ad5ca446e1b6599d570be5ba95 data/minecraft/tags/worldgen/biome/is_overworld.json
 afe75bfc3fef48a5fff93787d83d3310669e4658 data/minecraft/tags/worldgen/biome/spawns_cold_variant_farm_animals.json
 3830a300c4af79a7d8bee066ea2a22a5439b7e93 data/minecraft/tags/worldgen/biome/spawns_snow_foxes.json
-afe75bfc3fef48a5fff93787d83d3310669e4658 data/minecraft/tags/worldgen/biome/spawns_warm_variant_farm_animals.json
+78116afa5df8cbe22e23a46b8f62d8c603bf150e data/minecraft/tags/worldgen/biome/spawns_warm_variant_farm_animals.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/spawns_warm_variant_frogs.json
 3830a300c4af79a7d8bee066ea2a22a5439b7e93 data/minecraft/tags/worldgen/biome/spawns_white_rabbits.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/minecraft/tags/worldgen/biome/water_on_map_outlines.json
+67262bf0ee0a0b5da4c2eb9ffae1618d272fb3c6 data/more-than-apples/tags/worldgen/biome/has_structure/ancient_apple_tree.json
 a053eff4bd26b67c251ccf59a66ab8a98bbe5f6b data/more-than-apples/tags/worldgen/biome/has_structure/badlands_hideout.json
 00ed1c9bc3feb60242946c44bd59f08e2be980d4 data/more-than-apples/tags/worldgen/biome/has_structure/just_test.json
-c44c79f81e1f6e56b2457315919ef8231ffc12c1 data/more-than-apples/tags/worldgen/biome/has_structure/mother_of_apple_trees.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/more-than-apples/tags/worldgen/biome/has_structure/mother_tree.json
+3187a40dc18ff3f098bed7eccf3963103136c7c8 data/more-than-apples/tags/worldgen/biome/has_structure/primordial_apple_tree.json

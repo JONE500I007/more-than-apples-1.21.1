@@ -1,19 +1,10 @@
 package net.more.apples.world.biome;
 
-import net.biome.api.climate.ClimatePoints;
-import net.biome.api.climate.Continentalness;
-import net.biome.api.climate.Erosion;
-import net.biome.api.climate.Humidity;
-import net.biome.api.climate.Temperature;
-import net.biome.api.climate.Weirdness;
-import net.biome.api.region.BiomeRegion;
-import net.minecraft.resources.Identifier;
-import net.more.apples.MoreThanApples;
-
-import static net.more.apples.world.biome.biomes_regions.ancient_apple.AncientAppleBiome.ANCIENT_APPLE_WILDS;
-import static net.more.apples.world.biome.biomes_regions.apple_biome.AppleGroveBiome.APPLE_GROVE;
-import static net.more.apples.world.biome.biomes_regions.frosty_apple_biome.FrostyAppleBiome.FROSTY_APPLE;
-import static net.more.apples.world.biome.biomes_regions.golden_apple_orchard_biome.GoldenAppleOrchardBiome.GOLDEN_APPLE_ORCHARD;
+import net.more.apples.world.biome.biomes_regions.ancient_apple.AncientAppleRegion;
+import net.more.apples.world.biome.biomes_regions.apple_biome.AppleGroveRegion;
+import net.more.apples.world.biome.biomes_regions.frosty_apple_biome.FrostyAppleRegion;
+import net.more.apples.world.biome.biomes_regions.golden_apple_orchard_biome.GoldenAppleOrchardRegion;
+import net.more.apples.world.biome.biomes_regions.primordial_apple_biome.PrimordialAppleRegion;
 
 /**
  * Places the More Than Apples biomes in the Overworld with JONE500 Biome API (this used to be TerraBlender).
@@ -32,69 +23,19 @@ import static net.more.apples.world.biome.biomes_regions.golden_apple_orchard_bi
  * <p>{@code .overlay()} (Biome API 1.1.0) places the biomes the way TerraBlender did: a biome also wins
  * <i>around</i> its ranges, not only where every value is inside them. Without it these biomes would be about five
  * times rarer than with TerraBlender.
+ *
+ * <p>Each biome's region is in a {@code ...Region} file next to the biome, in {@code biomes_regions/}.
+ * For a new biome, make that file and call it here.
  */
 public final class ModBiomeRegions {
 	private ModBiomeRegions() {
 	}
 
 	public static void register() {
-		BiomeRegion.builder(id("apple_grove_region"))
-				.overworld()
-				.weight(6)
-				.addBiome(ClimatePoints.builder()
-						.temperature(Temperature.between(Temperature.NEUTRAL, Temperature.WARM))
-						.humidity(Humidity.between(Humidity.NEUTRAL, Humidity.WET))
-						.continentalness(Continentalness.MID_INLAND, Continentalness.INLAND)
-						.erosion(Erosion.EROSION_5, Erosion.EROSION_6)
-						.depth(-1.0F, 1.0F)
-						.weirdness(Weirdness.MID_SLICE_NORMAL_DESCENDING, Weirdness.LOW_SLICE_NORMAL_DESCENDING)
-						.overlay(), APPLE_GROVE)
-				.register();
-
-		BiomeRegion.builder(id("golden_apple_orchard_region"))
-				.overworld()
-				.weight(4)
-				.addBiome(ClimatePoints.builder()
-						.temperature(Temperature.between(Temperature.NEUTRAL, Temperature.WARM))
-						.humidity(Humidity.between(Humidity.NEUTRAL, Humidity.WET))
-						.continentalness(Continentalness.MID_INLAND, Continentalness.INLAND)
-						.erosion(Erosion.EROSION_5, Erosion.EROSION_6)
-						.depth(-1.0F, 1.0F)
-						.weirdness(Weirdness.MID_SLICE_NORMAL_DESCENDING, Weirdness.LOW_SLICE_NORMAL_DESCENDING)
-						.overlay(), GOLDEN_APPLE_ORCHARD)
-				.register();
-
-		// Temperature exactly -0.45 (the border between frozen and cold), the same as before with TerraBlender:
-		// TerraBlender's span(COOL, FROZEN) takes the start of COOL (-0.45) and the end of FROZEN (-0.45).
-		// For the whole range from frozen to cold use Temperature.between(Temperature.FROZEN, Temperature.COLD).
-		BiomeRegion.builder(id("frosty_apple_region"))
-				.overworld()
-				.weight(5)
-				.addBiome(ClimatePoints.builder()
-						.temperature(-0.45F, -0.45F)
-						.humidity(Humidity.between(Humidity.ARID, Humidity.NEUTRAL))
-						.continentalness(Continentalness.NEAR_INLAND, Continentalness.FAR_INLAND)
-						.erosion(Erosion.EROSION_5, Erosion.EROSION_6)
-						.depth(-1.0F, 1.0F)
-						.weirdness(Weirdness.MID_SLICE_NORMAL_ASCENDING, Weirdness.MID_SLICE_NORMAL_DESCENDING, Weirdness.VALLEY)
-						.overlay(), FROSTY_APPLE)
-				.register();
-
-		BiomeRegion.builder(id("ancient_apple_wilds"))
-				.overworld()
-				.weight(5)
-				.addBiome(ClimatePoints.builder()
-						.temperature(Temperature.between(Temperature.COLD, Temperature.NEUTRAL))
-						.humidity(Humidity.between(Humidity.DRY, Humidity.NEUTRAL))
-						.continentalness(Continentalness.MID_INLAND, Continentalness.INLAND)
-						.erosion(0.05F, 1.0F)
-						.depth(-1.0F, 1.0F)
-						.weirdness(Weirdness.PEAK_VARIANT, Weirdness.HIGH_SLICE_VARIANT_DESCENDING)
-						.overlay(), ANCIENT_APPLE_WILDS)
-				.register();
-	}
-
-	private static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, path);
+		AppleGroveRegion.register();
+		GoldenAppleOrchardRegion.register();
+		FrostyAppleRegion.register();
+		AncientAppleRegion.register();
+		PrimordialAppleRegion.register();
 	}
 }

@@ -13,7 +13,6 @@ import net.more.apples.util.ModLootConditions;
 import net.more.apples.util.custom_trade.ModCustomAppleMTrades;
 import net.more.apples.util.custom_trade.ModCustomFarmerTrades;
 import net.more.apples.villager.ModAppleVillagers;
-import net.more.apples.world.placed_feature.custom.AncientFeatures;
 import net.more.apples.world.tree.ModFoliagePlacerType;
 import net.more.apples.world.tree.ModTrunkPlacerType;
 import net.more.apples.world.tree.custom.ancient_apple.custom.AncientBlockEntities;
@@ -50,12 +49,17 @@ public class MoreThanApples implements ModInitializer {
 		ModCustomFarmerTrades.registerCustomTrades();
 
 		AncientBlockEntities.register();
-		AncientFeatures.register();
 
 		ModStructureTypes.register();
+		net.more.apples.structure.growth.TreeGrowth.register();
+		net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(
+				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.MOTHER_TREE_LEAVES, 30, 60);
+		net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(
+				net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES, 30, 60);
 
 		// Biome regions (JONE500 Biome API)
 		ModBiomeRegions.register();
+		net.more.apples.world.biome.surface.ModPrimordialAppleMaterialRules.register();
 
 		LOGGER.info("Hello Fabric world!");
 	}

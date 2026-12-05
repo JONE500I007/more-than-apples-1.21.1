@@ -14,15 +14,12 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.more.apples.MoreThanApples;
 import net.more.apples.block.wood_type.ancient_apple.AncientAppleWoodBlocks;
 import net.more.apples.block.wood_type.apple_wood.AppleWoodBlocks;
-import net.more.apples.world.placed_feature.custom.AncientAppleTreeFeature;
 import net.more.apples.world.tree.custom.ancient_apple.AncientAppleFoliagePlacer;
 import net.more.apples.world.tree.custom.ancient_apple.AncientAppleTrunkPlacer;
 
 import java.util.OptionalInt;
 
 public class AncientAppleTreeConfig {
-
-    public static final ResourceKey<Feature> ANCIENT_APPLE_KEY = registryTreeKey("ancient_apple_key");
 
     public static final ResourceKey<Feature> ANCIENT_APPLE_KEY2 = registryTreeKey("ancient_apple_key2");
 
@@ -42,7 +39,6 @@ public class AncientAppleTreeConfig {
                 belowTrunk)
                 .build());
 
-        context.register(ANCIENT_APPLE_KEY, new AncientAppleTreeFeature());
 
     }
 

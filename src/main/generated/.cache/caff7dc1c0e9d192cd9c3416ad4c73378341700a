@@ -16,7 +16,7 @@ bbe007c3f381c963cee02fba35cbdb97ead75994 data/c/tags/block/stripped_woods.json
 8365f578bf628242bb23c30377a57a501ec59ddb data/minecraft/tags/block/fence_gates.json
 c924f14a344dec380e1c818f5969505e7ea7c129 data/minecraft/tags/block/flower_pots.json
 b5dd2d1539604dfe417827ce6c67f8a14dfe91c7 data/minecraft/tags/block/inside_step_sound_blocks.json
-6a10e62a98e954b33d76f1e6c756a1058a0c2388 data/minecraft/tags/block/leaves.json
+00b3b48bd6f9d7a3945337ba770b78f5e07fac92 data/minecraft/tags/block/leaves.json
 d021bc4a8c5efd985d8cad93ac6c9db7e07e9881 data/minecraft/tags/block/logs.json
 88a0559721175a42819615881be4cbf2dc7ba0e7 data/minecraft/tags/block/logs_that_burn.json
 d9e41119029ad7725d251d58f0b01c8cf0ac1a67 data/minecraft/tags/block/mineable/axe.json
@@ -28,7 +28,7 @@ d021bc4a8c5efd985d8cad93ac6c9db7e07e9881 data/minecraft/tags/block/prevents_near
 b5dd2d1539604dfe417827ce6c67f8a14dfe91c7 data/minecraft/tags/block/replaceable.json
 b5dd2d1539604dfe417827ce6c67f8a14dfe91c7 data/minecraft/tags/block/replaceable_by_mushrooms.json
 b5dd2d1539604dfe417827ce6c67f8a14dfe91c7 data/minecraft/tags/block/replaceable_by_trees.json
-58a35ecf174c7d11dadcc61ae6185635e4f0376c data/minecraft/tags/block/saplings.json
+b782ef7eef0b166c005343db941bad636edb391d data/minecraft/tags/block/saplings.json
 51b79cf79db1e51773a7f09b7b090fbd5eae0287 data/minecraft/tags/block/small_flowers.json
 db2f30948d497d4534a5f398320c82b0907a09c2 data/minecraft/tags/block/snaps_goat_horn.json
 c69eefa744a9d193390c1a3700137b992fc0242e data/minecraft/tags/block/standing_signs.json

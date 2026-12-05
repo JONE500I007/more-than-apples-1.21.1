@@ -40,13 +40,6 @@ public class ModSaplingGenerators {
             WeightedList.of(),
             FrostyTreeConfig.FROSTY_APPLE_TREE_KEY);
 
-    public static final TreeGrower ANCIENT_APPLE = new TreeGrower(
-            MoreThanApples.MOD_ID + "ancient_apple",
-            WeightedList.of(AncientAppleTreeConfig.ANCIENT_APPLE_KEY),
-            WeightedList.of(),
-            WeightedList.of(),
-            AncientAppleTreeConfig.ANCIENT_APPLE_KEY);
-
     public static final TreeGrower ANCIENT_APPLE2 = new TreeGrower(
             MoreThanApples.MOD_ID + "ancient_apple2",
             WeightedList.of(AncientAppleTreeConfig.ANCIENT_APPLE_KEY2),

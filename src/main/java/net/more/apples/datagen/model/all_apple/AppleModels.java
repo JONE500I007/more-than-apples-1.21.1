@@ -20,7 +20,7 @@ import net.more.apples.datagen.recipe.AppleRecipes;
 import net.more.apples.item.apple_wood_item.AppleWoodItem;
 
 public final class AppleModels {
-    /** Placeholder texture for the Mother of Apple Trees sapling until it has its own. */
+    /** Placeholder texture for the Primordial Apple Tree sapling until it has its own. */
     private static final Material OAK_SAPLING_TEXTURE = new Material(Identifier.withDefaultNamespace("block/oak_sapling"));
 
     private AppleModels() {
@@ -93,9 +93,20 @@ public final class AppleModels {
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING,
                 BlockModelGenerators.PlantType.NOT_TINTED
         );
-        // Mother of Apple Trees sapling: uses vanilla's oak sapling texture for now
+        // Primordial Apple Tree sapling: uses vanilla's oak sapling texture for now
         generators.createCrossBlock(
-                AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING,
+                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING,
+                BlockModelGenerators.PlantType.NOT_TINTED,
+                TextureMapping.cross(OAK_SAPLING_TEXTURE)
+        );
+
+        // Mother Tree: vanilla oak textures for now
+        generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(AppleWoodBlocks.MOTHER_TREE_LEAVES,
+                BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace("block/oak_leaves"))));
+        generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES,
+                BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace("block/oak_leaves"))));
+        generators.createCrossBlock(
+                AppleWoodBlocks.MOTHER_TREE_SAPLING,
                 BlockModelGenerators.PlantType.NOT_TINTED,
                 TextureMapping.cross(OAK_SAPLING_TEXTURE)
         );
@@ -121,8 +132,16 @@ public final class AppleModels {
                 AppleWoodBlocks.GOLDEN_APPLE_SAPLING.asItem(),
                 ModelTemplates.FLAT_ITEM
         );
-        // Mother of Apple Trees sapling: flat item with vanilla's oak sapling texture for now
-        Item motherSapling = AppleWoodBlocks.MOTHER_OF_APPLE_TREES_SAPLING.asItem();
+        // Primordial Apple Tree sapling: flat item with vanilla's oak sapling texture for now
+        Item primordialSapling = AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_SAPLING.asItem();
+        generators.itemModelOutput.accept(primordialSapling, ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(
+                ModelLocationUtils.getModelLocation(primordialSapling), TextureMapping.layer0(OAK_SAPLING_TEXTURE), generators.modelOutput)));
+
+        generators.itemModelOutput.accept(AppleWoodBlocks.MOTHER_TREE_LEAVES.asItem(), ItemModelUtils.tintedModel(
+                Identifier.withDefaultNamespace("block/oak_leaves"), ItemModelUtils.constantTint(0xFF48B518)));
+        generators.itemModelOutput.accept(AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES.asItem(), ItemModelUtils.tintedModel(
+                Identifier.withDefaultNamespace("block/oak_leaves"), ItemModelUtils.constantTint(0xFF48B518)));
+        Item motherSapling = AppleWoodBlocks.MOTHER_TREE_SAPLING.asItem();
         generators.itemModelOutput.accept(motherSapling, ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(
                 ModelLocationUtils.getModelLocation(motherSapling), TextureMapping.layer0(OAK_SAPLING_TEXTURE), generators.modelOutput)));
 

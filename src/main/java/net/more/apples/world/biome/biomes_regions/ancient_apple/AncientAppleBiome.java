@@ -20,7 +20,6 @@ import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.more.apples.MoreThanApples;
-import net.more.apples.world.placed_feature.AncientApplePlacedFeature;
 import net.more.apples.world.placed_feature.ApplePlacedFeature;
 
 import java.util.List;
@@ -141,8 +140,6 @@ public class AncientAppleBiome {
         biomeBuilder.addFeature(UNDERGROUND_DECORATION, OrePlacements.ORE_TUFF);
 
 
-        biomeBuilder.addFeature(VEGETAL_DECORATION,
-                AncientApplePlacedFeature.ANCIENT_APPLE_TREE_PLACED_KEY);
 
 
         biomeBuilder.addFeature(

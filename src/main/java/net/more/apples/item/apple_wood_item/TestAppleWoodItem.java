@@ -16,7 +16,7 @@ import java.util.function.Function;
 
 
 public class TestAppleWoodItem {
-    // Made by JONE500 Wooden API (see TestAppleWoodVariants.TEST_APPLE_WOOD_SET); same item ids as before.
+
     public static final Item TEST_APPLE_SIGN = TestAppleWoodVariants.TEST_APPLE_WOOD_SET.getSignItem();
     public static final Item TEST_APPLE_HANGING_SIGN = TestAppleWoodVariants.TEST_APPLE_WOOD_SET.getHangingSignItem();
     public static final Item TEST_APPLE_BOAT = TestAppleWoodVariants.TEST_APPLE_WOOD_SET.getBoatItem();

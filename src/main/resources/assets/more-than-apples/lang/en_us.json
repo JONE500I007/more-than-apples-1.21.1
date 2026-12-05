@@ -1,4 +1,8 @@
 {
+  "block.more-than-apples.primordial_apple_tree_leaves": "Primordial Apple Tree Leaves",
+  "block.more-than-apples.mother_tree_leaves": "Mother Tree Leaves",
+  "block.more-than-apples.mother_tree_sapling": "Mother Tree Sapling",
+  "biome.more-than-apples.primordial_apple_biome": "Primordial Apple Biome",
   "itemgroup.more-than-apples.diamond_apple_icon": "More Than Apples",
   "itemgroup.more-than-apples.zpotion_icon": "More Than Apples Potion",
 
@@ -44,7 +48,7 @@
 
   "block.more-than-apples.golden_apple_leaves": "Golden Apple Leaves",
   "block.more-than-apples.fruit_golden_apple_leaves": "Fruit Golden Apple Leaves",
-  "block.more-than-apples.mother_of_apple_trees_sapling": "Mother of Apple Trees Sapling",
+  "block.more-than-apples.primordial_apple_tree_sapling": "Primordial Apple Tree Sapling",
   "block.more-than-apples.golden_apple_sapling": "Golden Apple Sapling",
 
 

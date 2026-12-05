@@ -1,0 +1,6 @@
+{
+  "type": "more-than-apples:mother_tree",
+  "biomes": "#more-than-apples:has_structure/mother_tree",
+  "spawn_overrides": {},
+  "step": "top_layer_modification"
+}

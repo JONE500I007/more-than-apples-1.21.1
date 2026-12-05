@@ -1,5 +1,6 @@
 package net.more.apples.datagen.tag;
 
+import net.more.apples.world.biome.biomes_regions.primordial_apple_biome.PrimordialAppleBiome;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -24,6 +25,20 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        // Primordial Apple Biome: the same vanilla tags as the Mangrove Swamp
+        builder(BiomeTags.IS_OVERWORLD)
+                .add(PrimordialAppleBiome.PRIMORDIAL_APPLE_BIOME);
+        for (String tag : new String[] {"allows_surface_slime_spawns",
+                "has_structure/mineshaft",
+                "has_structure/ruined_portal_swamp",
+                "has_structure/trial_chambers",
+                "spawns_warm_variant_farm_animals",
+                "spawns_warm_variant_frogs",
+                "water_on_map_outlines"}) {
+            builder(TagKey.create(Registries.BIOME, Identifier.withDefaultNamespace(tag)))
+                    .add(PrimordialAppleBiome.PRIMORDIAL_APPLE_BIOME);
+        }
+
         builder(BiomeTags.IS_OVERWORLD)
                 .add(AppleGroveBiome.APPLE_GROVE);
 
@@ -88,10 +103,18 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
                 .add(Biomes.ERODED_BADLANDS)
                 .add(Biomes.WOODED_BADLANDS);
 
-        // Mother of Apple Trees: in the apple biomes
+        // Primordial Apple Tree: only in its own biome
         builder(TagKey.create(Registries.BIOME,
-                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/mother_of_apple_trees")))
-                .add(AppleGroveBiome.APPLE_GROVE)
-                .add(GoldenAppleOrchardBiome.GOLDEN_APPLE_ORCHARD);
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/primordial_apple_tree")))
+                .add(PrimordialAppleBiome.PRIMORDIAL_APPLE_BIOME);
+
+        builder(TagKey.create(Registries.BIOME,
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/ancient_apple_tree")))
+                .add(AncientAppleBiome.ANCIENT_APPLE_WILDS);
+
+        // Mother Tree: no biome yet, so it doesn't generate by itself (/place and the sapling work).
+        // Add .add(...) here to let it appear in the world.
+        builder(TagKey.create(Registries.BIOME,
+                Identifier.fromNamespaceAndPath(MoreThanApples.MOD_ID, "has_structure/mother_tree")));
     }
 }

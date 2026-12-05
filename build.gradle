@@ -25,6 +25,7 @@ repositories {
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
 	maven { url = 'https://maven.minecraftforge.net/' }
+	mavenCentral() // JUnit, for the tests
 
 	// CurseMaven: JONE500 Biome API and JONE500 Wooden API from CurseForge
 	exclusiveContent {
@@ -41,12 +42,22 @@ repositories {
 }
 
 fabricApi {
+	// Server tests in src/gametest (gradlew runGameTest): they run a real server without a window
+	configureTests {
+		createSourceSet = true
+		modId = "more-than-apples-test"
+		enableClientGameTests = false
+	}
 	configureDataGeneration {
 		client = true
 	}
 }
 
 dependencies {
+	testImplementation platform("org.junit:junit-bom:5.11.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	//mappings loom.officialMojangMappings()
@@ -111,4 +122,9 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+
+test {
+	useJUnitPlatform()
+	testLogging.showStandardStreams = true // shows the PERF lines
 }

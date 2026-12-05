@@ -16,7 +16,7 @@ import java.util.function.Function;
 
 
 public class FrostyAppleWoodItem {
-    // Made by JONE500 Wooden API (see FrostyAppleWoodVariants.FROSTY_APPLE_WOOD_SET); same item ids as before.
+
     public static final Item FROSTY_APPLE_SIGN = FrostyAppleWoodVariants.FROSTY_APPLE_WOOD_SET.getSignItem();
     public static final Item FROSTY_APPLE_HANGING_SIGN = FrostyAppleWoodVariants.FROSTY_APPLE_WOOD_SET.getHangingSignItem();
     public static final Item FROSTY_APPLE_BOAT = FrostyAppleWoodVariants.FROSTY_APPLE_WOOD_SET.getBoatItem();

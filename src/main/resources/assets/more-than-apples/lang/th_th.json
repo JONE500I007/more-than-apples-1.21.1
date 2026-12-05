@@ -1,4 +1,8 @@
 {
+  "block.more-than-apples.primordial_apple_tree_leaves": "ใบต้นแอปเปิ้ลดึกดำบรรพ์",
+  "block.more-than-apples.mother_tree_leaves": "ใบต้นไม้แม่",
+  "block.more-than-apples.mother_tree_sapling": "ต้นอ่อนต้นไม้แม่",
+  "biome.more-than-apples.primordial_apple_biome": "ไบโอมแอปเปิ้ลดึกดำบรรพ์",
   "itemgroup.more-than-apples.diamond_apple_icon": "มากกว่าแอปเปิ้ลนั้น (:",
   "itemgroup.more-than-apples.zpotion_icon": "น้ำยามากกว่าแอปเปิ้ลนั้น :)",
 
@@ -44,7 +48,7 @@
 
   "block.more-than-apples.golden_apple_leaves": "ใบไม้แอปเปิ้ลทองคำ",
   "block.more-than-apples.fruit_golden_apple_leaves": "ใบไม้แอปเปิ้ลทองคำพร้อมผล",
-  "block.more-than-apples.mother_of_apple_trees_sapling": "ต้นอ่อนแม่แห่งต้นแอปเปิ้ล",
+  "block.more-than-apples.primordial_apple_tree_sapling": "ต้นอ่อนต้นแอปเปิ้ลดึกดำบรรพ์",
   "block.more-than-apples.golden_apple_sapling": "ต้นอ่อนไม้แอปเปิ้ลทองคำ",
 
 

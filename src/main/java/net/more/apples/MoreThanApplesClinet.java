@@ -26,6 +26,8 @@ public class MoreThanApplesClinet implements ClientModInitializer {
                 AppleWoodBlocks.FRUIT_APPLE_LEAVES,
                 AppleWoodBlocks.GOLDEN_APPLE_LEAVES,
                 AppleWoodBlocks.FRUIT_GOLDEN_APPLE_LEAVES,
+                AppleWoodBlocks.MOTHER_TREE_LEAVES,
+                AppleWoodBlocks.PRIMORDIAL_APPLE_TREE_LEAVES,
 
                 AncientAppleWoodBlocks.ANCIENT_APPLE_LEAVES,
                 AncientAppleWoodBlocks.APPLE_LEAF_LITTER);
